@@ -88,7 +88,7 @@ The generation step also has a retrieval-distance guard. If the top retrieved ch
 
 **One way the spec helped you during implementation:** The planning document forced me to define the architecture before coding: ingestion, chunking, embedding, vector storage, retrieval, generation, and response attribution. That made it much easier to prompt AI tools for specific pieces instead of asking for a vague "RAG app." The evaluation questions in `planning.md` also gave me concrete acceptance tests, which revealed the chunk-size problem in the CS 6505 recovery query.
 
-**One way your implementation diverged from the spec, and why:** The original spec used 300-character chunks with 50-character overlap and mentioned `mixtral-8x7b` for Groq generation. During testing, 300-character chunks were too small for recovery/advice posts, so I changed the implementation to 600-character chunks with 100-character overlap. I also used Groq's `llama-3.3-70b-versatile` because it was the recommended default for this milestone and produced stronger grounded answers than the older model choice in the initial diagram.
+**One way the implementation diverged from the spec, and why:** The original spec used 300-character chunks with 50-character overlap and mentioned `mixtral-8x7b` for Groq generation. During testing, 300-character chunks were too small for recovery/advice posts, so I changed the implementation to 600-character chunks with 100-character overlap. I also used Groq's `llama-3.3-70b-versatile` because it was the recommended default for this milestone and produced stronger grounded answers than the older model choice in the initial diagram.
 
 ## AI Usage
 
