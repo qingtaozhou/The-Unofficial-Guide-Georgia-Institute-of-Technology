@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated vector store (rebuild with: python3 embed_retrieve.py --build)
+chroma_db/
+
+# Gradio runtime files
+.gradio/
+flagged/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/

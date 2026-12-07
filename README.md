@@ -118,7 +118,7 @@ python3 -m pip install -r requirements.txt
 GROQ_API_KEY=gsk_your_real_key_here
 ```
 
-3. Build or rebuild the vector store:
+3. Build the vector store (required after cloning — `chroma_db/` is generated locally and not committed):
 
 ```bash
 python3 embed_retrieve.py --build
