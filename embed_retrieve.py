@@ -1,5 +1,6 @@
 """Embedding and retrieval pipeline using SentenceTransformers and ChromaDB."""
 
+from functools import lru_cache
 from pathlib import Path
 import argparse
 import json
@@ -27,8 +28,13 @@ def load_chunks(chunks_path=CHUNKS_PATH):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=None)
 def load_embedding_model(model_name=MODEL_NAME):
-    """Load the local sentence-transformers embedding model."""
+    """Load the sentence-transformers embedding model once and reuse it.
+
+    Cached so repeated retrieve() calls (e.g. each Gradio question) do not
+    reload the model from disk.
+    """
     try:
         return SentenceTransformer(model_name, local_files_only=True)
     except Exception:
