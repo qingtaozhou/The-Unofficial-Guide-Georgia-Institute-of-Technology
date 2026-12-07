@@ -1,7 +1,7 @@
 """Verification checks for Milestone 3 ingestion and chunking."""
 
 from ingest import load_documents
-from chunk import chunk_text, process_all_documents
+from chunk import DEFAULT_CHUNK_SIZE, DEFAULT_OVERLAP, chunk_text, process_all_documents
 
 
 def check_metadata(chunks):
@@ -34,13 +34,25 @@ def check_tier_preservation(doc_text):
     return True, tier_chunks[0]
 
 
-def check_overlap_and_coverage(doc_text):
+def expected_chunk_range(docs, chunk_size=DEFAULT_CHUNK_SIZE, overlap=DEFAULT_OVERLAP):
+    """Estimate a reasonable chunk-count range from corpus size and chunk settings.
+
+    Each chunk advances by roughly chunk_size - overlap characters. Sentence
+    snapping and protected tier/list blocks shift boundaries, so allow slack
+    on both sides of the estimate.
+    """
+    total_chars = sum(len(doc["clean_text"]) for doc in docs)
+    estimate = total_chars / (chunk_size - overlap)
+    return total_chars, int(estimate * 0.75), int(estimate * 2) + len(docs)
+
+
+def check_overlap_and_coverage(doc_text, overlap=DEFAULT_OVERLAP):
     """Check configured minimum overlap and that every character position is covered."""
-    chunks = chunk_text(doc_text)
+    chunks = chunk_text(doc_text, overlap=overlap)
     overlap_issues = []
 
     for previous, current in zip(chunks, chunks[1:]):
-        latest_allowed_start = max(0, previous["end_char"] - 50)
+        latest_allowed_start = max(0, previous["end_char"] - overlap)
         if current["start_char"] > latest_allowed_start:
             overlap_issues.append(
                 f"{previous['chunk_id']}->{current['chunk_id']} starts at "
@@ -69,11 +81,12 @@ def main():
     else:
         print("PASS: loaded all 12 documents")
 
-    if 90 <= len(chunks) <= 150:
-        print("PASS: chunk count is reasonable for 29k chars at 300-char windows")
+    total_chars, low, high = expected_chunk_range(docs)
+    settings = f"{total_chars} chars at {DEFAULT_CHUNK_SIZE}/{DEFAULT_OVERLAP} chunk size/overlap"
+    if low <= len(chunks) <= high:
+        print(f"PASS: chunk count is in the expected range {low}-{high} for {settings}")
     else:
-        print("WARN: chunk count is outside the corrected expected range of 90-150")
-    print("NOTE: the prompt's 500-800 chunk target does not match the corpus size.")
+        print(f"WARN: chunk count is outside the expected range {low}-{high} for {settings}")
 
     metadata_issues = check_metadata(chunks)
     if metadata_issues:
@@ -92,19 +105,27 @@ def main():
     else:
         print(f"FAIL: {tier_result}")
 
-    first_doc = docs[0]
-    overlap_issues, coverage_ok = check_overlap_and_coverage(first_doc["clean_text"])
-    if not overlap_issues:
-        print("PASS: consecutive chunks preserve at least 50 characters of overlap in the first document")
-    else:
-        print("FAIL: overlap issues found in the first document")
-        for issue in overlap_issues[:5]:
-            print(f"- {issue}")
+    overlap_failures = {}
+    gap_failures = []
+    for doc in docs:
+        overlap_issues, coverage_ok = check_overlap_and_coverage(doc["clean_text"])
+        if overlap_issues:
+            overlap_failures[doc["filename"]] = overlap_issues
+        if not coverage_ok:
+            gap_failures.append(doc["filename"])
 
-    if coverage_ok:
-        print("PASS: first document has no data-loss gaps across chunks")
+    if not overlap_failures:
+        print(f"PASS: consecutive chunks keep at least {DEFAULT_OVERLAP} characters of overlap in all documents")
     else:
-        print("FAIL: first document has uncovered character positions")
+        print(f"FAIL: overlap below {DEFAULT_OVERLAP} characters in {len(overlap_failures)} document(s)")
+        for filename, issues in overlap_failures.items():
+            for issue in issues[:3]:
+                print(f"- {filename}: {issue}")
+
+    if not gap_failures:
+        print("PASS: no data-loss gaps across chunks in any document")
+    else:
+        print(f"FAIL: uncovered character positions in: {', '.join(gap_failures)}")
 
 
 if __name__ == "__main__":
