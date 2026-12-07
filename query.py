@@ -67,8 +67,12 @@ def format_sources(chunks: list[dict[str, Any]]) -> list[str]:
 
 
 def has_relevant_context(chunks: list[dict[str, Any]]) -> bool:
-    """Return whether the top retrieval result is strong enough for generation."""
-    return bool(chunks) and chunks[0]["distance"] <= RELEVANCE_DISTANCE_THRESHOLD
+    """Return whether the best retrieval result is strong enough for generation.
+
+    Uses the minimum distance rather than chunks[0], because course-code
+    reranking in retrieve() can move a farther chunk to the front.
+    """
+    return bool(chunks) and min(c["distance"] for c in chunks) <= RELEVANCE_DISTANCE_THRESHOLD
 
 
 def build_user_prompt(question: str, chunks: list[dict[str, Any]]) -> str:
