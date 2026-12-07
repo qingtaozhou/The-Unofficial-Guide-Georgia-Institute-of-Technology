@@ -104,6 +104,36 @@ The generation step also has a retrieval-distance guard. If the top retrieved ch
 - *What it produced:* It produced `query.py` for Groq-backed grounded generation and `app.py` for a Gradio interface.
 - *What I changed or overrode:* I made source attribution programmatic with `format_sources()` instead of relying only on the LLM to cite documents. I also added a relevance-distance guard so out-of-scope questions return `I don't have enough information on that.` before generation.
 
+## Repo Layout
+
+The pipeline runs in order: ingest → chunk → embed/store → retrieve → generate → UI.
+
+| Path | Stage | What it does |
+|------|-------|--------------|
+| `documents/` | Data | The 12 source documents (`.txt`) listed in Document Sources. |
+| `ingest.py` | Ingest | Loads and cleans documents, extracts metadata (course codes, professor, source, date), and writes `raw_documents.jsonl`. |
+| `chunk.py` | Chunk | Splits cleaned text into 600/100 chunks, keeps tier lists and numbered lists intact, tags each chunk with course codes, and writes `chunks.json`. |
+| `verify_chunks.py` | Check | Acceptance checks for chunking: document count, chunk-count range, metadata, tier preservation, overlap, and coverage. |
+| `embed_retrieve.py` | Embed + retrieve | Embeds chunks with `all-MiniLM-L6-v2`, stores them in ChromaDB (`--build`), and exposes `retrieve()` with course-code reranking. |
+| `query.py` | Generate | Runs retrieval, applies the relevance-distance guard, calls Groq for a grounded answer, and builds the source list (CLI). |
+| `app.py` | UI | Gradio interface showing the answer, sources, and retrieved chunks. |
+| `raw_documents.jsonl` | Generated | Raw document text saved by `ingest.py`, before cleaning. |
+| `chunks.json` | Generated | Chunk text and metadata produced by `chunk.py`; input to `embed_retrieve.py`. |
+| `chroma_db/` | Generated | Local vector store. Not committed; build with `python3 embed_retrieve.py --build`. |
+| `planning.md` | Docs | Original spec and architecture diagram written before implementation. |
+| `PROMPT_FOR_AI_MILESTONE4.md`, `PROMPT_FOR_AI_MILESTONE5.md` | Docs | Prompts given to AI tools to generate the retrieval and generation/UI code. |
+| `MILESTONE4_RETRIEVAL_REVIEW.md`, `MILESTONE5_GENERATION_REVIEW.md` | Docs | Reviews of the AI-generated code for each milestone and what was changed. |
+| `requirements.txt` | Setup | Python dependencies. |
+
+If you edit the documents or the chunking settings, regenerate the downstream files in order:
+
+```bash
+python3 ingest.py
+python3 chunk.py --output chunks.json
+python3 verify_chunks.py
+python3 embed_retrieve.py --build
+```
+
 ## How To Run
 
 1. Install dependencies:
