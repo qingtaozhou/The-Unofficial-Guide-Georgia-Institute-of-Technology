@@ -14,6 +14,8 @@ TIER_HEADER_RE = re.compile(r"(?im)^(?:\*\*)?\s*(?:Tier\s+\d+|Tier-ranked)[^\n]*
 HEADING_RE = re.compile(r"(?m)^(?:\*\*[^*\n]+:\*\*|#{1,6}\s+.+)$")
 NUMBERED_LINE_RE = re.compile(r"(?m)^\s*\d+[\.\)]\s+")
 COURSE_CODE_RE = re.compile(r"\b(?:CS|MGT)\s*-?\s*\d{4}\b", re.IGNORECASE)
+BARE_NUMBER_RE = re.compile(r"\b\d{4}\b")
+TOPIC_HEADER_LINES = 3
 
 
 def _line_end(text, index):
@@ -189,16 +191,57 @@ def chunk_text(text, chunk_size=DEFAULT_CHUNK_SIZE, overlap=DEFAULT_OVERLAP, pre
     return chunks
 
 
-def _chunk_course_codes(text, document_codes):
-    """Return course codes present in a chunk, falling back to document codes."""
-    codes = sorted({match.group(0).replace(" ", "").upper() for match in COURSE_CODE_RE.finditer(text)})
-    return codes or document_codes
+def _normalize_course_code(code):
+    """Normalize spellings like 'CS 7641' and 'cs-7641' to 'CS7641'."""
+    return re.sub(r"[\s-]+", "", code).upper()
+
+
+def _known_course_numbers(documents):
+    """Map bare course numbers (e.g. '7641') to full codes seen anywhere in the corpus."""
+    known = {}
+    for document in documents:
+        for match in COURSE_CODE_RE.finditer(document["clean_text"]):
+            code = _normalize_course_code(match.group(0))
+            known.setdefault(code[-4:], code)
+    return known
+
+
+def _find_course_codes(text, known_numbers):
+    """Find course codes in text, including bare numbers like '7641'.
+
+    Bare numbers only count when they match a course code seen elsewhere in
+    the corpus, so years such as '2026' are ignored.
+    """
+    codes = {_normalize_course_code(match.group(0)) for match in COURSE_CODE_RE.finditer(text)}
+    codes.update(
+        known_numbers[number]
+        for number in BARE_NUMBER_RE.findall(text)
+        if number in known_numbers
+    )
+    return sorted(codes)
+
+
+def _topic_course_codes(text, known_numbers):
+    """Return the courses a document is about, from its title/subject header lines."""
+    header = "\n".join(text.splitlines()[:TOPIC_HEADER_LINES])
+    return _find_course_codes(header, known_numbers)
+
+
+def _chunk_course_codes(text, topic_codes, known_numbers):
+    """Return courses mentioned in a chunk, falling back to the document's topic courses.
+
+    The fallback is only the document's topic (e.g. the review's subject),
+    not every course the document mentions, so course-code reranking does not
+    promote chunks that never discuss the requested course.
+    """
+    return _find_course_codes(text, known_numbers) or topic_codes
 
 
 def process_all_documents(docs_dir="documents", chunk_size=DEFAULT_CHUNK_SIZE, overlap=DEFAULT_OVERLAP):
     """Load all documents, chunk them, and attach document-level metadata."""
     all_chunks = []
     documents = load_documents(docs_dir)
+    known_numbers = _known_course_numbers(documents)
 
     for document_sequence, document in enumerate(documents, start=1):
         doc_chunks = chunk_text(
@@ -208,6 +251,7 @@ def process_all_documents(docs_dir="documents", chunk_size=DEFAULT_CHUNK_SIZE, o
             preserve_tiers=True,
         )
         document_metadata = document["metadata"]
+        topic_codes = _topic_course_codes(document["clean_text"], known_numbers)
 
         for chunk_number, chunk in enumerate(doc_chunks, start=1):
             all_chunks.append(
@@ -220,7 +264,7 @@ def process_all_documents(docs_dir="documents", chunk_size=DEFAULT_CHUNK_SIZE, o
                     "end_char": chunk["end_char"],
                     "document_sequence": document_sequence,
                     "course_codes": _chunk_course_codes(
-                        chunk["text"], document_metadata["course_codes"]
+                        chunk["text"], topic_codes, known_numbers
                     ),
                     "professor": document_metadata["professor"],
                     "source": document_metadata["source"],

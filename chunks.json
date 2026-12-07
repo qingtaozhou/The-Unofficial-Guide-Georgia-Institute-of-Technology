@@ -83,6 +83,7 @@
     "end_char": 1376,
     "document_sequence": 2,
     "course_codes": [
+      "CS7641",
       "CS7646"
     ],
     "professor": "Bhatia",
@@ -113,8 +114,7 @@
     "end_char": 1062,
     "document_sequence": 3,
     "course_codes": [
-      "CS6340",
-      "CS7641"
+      "CS6340"
     ],
     "professor": "Doroudi",
     "source": "Rate My Professors",
@@ -146,7 +146,9 @@
     "document_sequence": 4,
     "course_codes": [
       "CS6340",
-      "CS7641"
+      "CS6505",
+      "CS7641",
+      "CS7646"
     ],
     "professor": null,
     "source": "Reddit r/GATechCS",
@@ -162,6 +164,7 @@
     "document_sequence": 4,
     "course_codes": [
       "CS6340",
+      "CS7641",
       "CS7646"
     ],
     "professor": null,
@@ -211,7 +214,6 @@
     "document_sequence": 4,
     "course_codes": [
       "CS6340",
-      "CS6505",
       "CS7641",
       "CS7646"
     ],
@@ -273,7 +275,8 @@
     "end_char": 1978,
     "document_sequence": 5,
     "course_codes": [
-      "CS6505"
+      "CS6505",
+      "CS7641"
     ],
     "professor": null,
     "source": "Reddit r/gatech",
@@ -358,6 +361,8 @@
     "document_sequence": 6,
     "course_codes": [
       "CS6291",
+      "CS6300",
+      "CS6340",
       "CS6404",
       "CS6505",
       "CS7641",
@@ -376,15 +381,9 @@
     "end_char": 2382,
     "document_sequence": 6,
     "course_codes": [
-      "CS6200",
-      "CS6291",
       "CS6300",
       "CS6340",
-      "CS6404",
-      "CS6476",
-      "CS6505",
-      "CS7641",
-      "CS7646"
+      "CS7641"
     ],
     "professor": null,
     "source": "Personal blog",
@@ -419,7 +418,13 @@
     "end_char": 3221,
     "document_sequence": 6,
     "course_codes": [
-      "CS6476"
+      "CS6200",
+      "CS6291",
+      "CS6300",
+      "CS6340",
+      "CS6476",
+      "CS6505",
+      "CS7641"
     ],
     "professor": null,
     "source": "Personal blog",
@@ -434,15 +439,7 @@
     "end_char": 3382,
     "document_sequence": 6,
     "course_codes": [
-      "CS6200",
-      "CS6291",
-      "CS6300",
-      "CS6340",
-      "CS6404",
-      "CS6476",
-      "CS6505",
-      "CS7641",
-      "CS7646"
+      "CS7641"
     ],
     "professor": null,
     "source": "Personal blog",
@@ -456,7 +453,10 @@
     "start_char": 0,
     "end_char": 551,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS6340",
+      "CS7641"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -469,7 +469,10 @@
     "start_char": 404,
     "end_char": 978,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS6340",
+      "CS7641"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -482,7 +485,10 @@
     "start_char": 818,
     "end_char": 1358,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS6340",
+      "CS7641"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -495,7 +501,12 @@
     "start_char": 1226,
     "end_char": 1817,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS6340",
+      "CS6505",
+      "CS7641",
+      "CS7646"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -508,7 +519,14 @@
     "start_char": 1691,
     "end_char": 2280,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS6200",
+      "CS6300",
+      "CS6340",
+      "CS6505",
+      "CS7641",
+      "CS7646"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -521,7 +539,9 @@
     "start_char": 2143,
     "end_char": 2595,
     "document_sequence": 7,
-    "course_codes": [],
+    "course_codes": [
+      "CS7641"
+    ],
     "professor": null,
     "source": "Discord (GT CS Master's Server)",
     "date": "May 2026"
@@ -735,7 +755,12 @@
     "end_char": 1287,
     "document_sequence": 10,
     "course_codes": [
+      "CS6200",
+      "CS6300",
+      "CS6340",
       "CS6476",
+      "CS6505",
+      "CS7641",
       "CS7646"
     ],
     "professor": null,
@@ -771,6 +796,8 @@
     "document_sequence": 10,
     "course_codes": [
       "CS6340",
+      "CS6505",
+      "CS7641",
       "CS7646"
     ],
     "professor": null,
@@ -837,7 +864,6 @@
     "document_sequence": 11,
     "course_codes": [
       "CS6340",
-      "CS6505",
       "CS7641"
     ],
     "professor": "Isbell",
@@ -869,7 +895,6 @@
     "document_sequence": 11,
     "course_codes": [
       "CS6340",
-      "CS6505",
       "CS7641"
     ],
     "professor": "Isbell",
@@ -886,7 +911,6 @@
     "document_sequence": 11,
     "course_codes": [
       "CS6340",
-      "CS6505",
       "CS7641"
     ],
     "professor": "Isbell",
@@ -919,7 +943,9 @@
     "end_char": 3365,
     "document_sequence": 11,
     "course_codes": [
-      "CS6505"
+      "CS6340",
+      "CS6505",
+      "CS7641"
     ],
     "professor": "Isbell",
     "source": "Personal blog",
@@ -934,6 +960,7 @@
     "end_char": 3401,
     "document_sequence": 11,
     "course_codes": [
+      "CS6340",
       "CS6505"
     ],
     "professor": "Isbell",
@@ -964,6 +991,8 @@
     "end_char": 1300,
     "document_sequence": 12,
     "course_codes": [
+      "CS6505",
+      "CS7641",
       "CS7646"
     ],
     "professor": null,
@@ -979,8 +1008,8 @@
     "end_char": 1731,
     "document_sequence": 12,
     "course_codes": [
-      "CS7641",
-      "CS7646"
+      "CS6505",
+      "CS7641"
     ],
     "professor": null,
     "source": "Blind (tech industry community)",
@@ -994,10 +1023,7 @@
     "start_char": 1594,
     "end_char": 2191,
     "document_sequence": 12,
-    "course_codes": [
-      "CS7641",
-      "CS7646"
-    ],
+    "course_codes": [],
     "professor": null,
     "source": "Blind (tech industry community)",
     "date": "May 2026"
@@ -1011,6 +1037,9 @@
     "end_char": 2659,
     "document_sequence": 12,
     "course_codes": [
+      "CS6200",
+      "CS6300",
+      "CS6340",
       "CS7641",
       "CS7646"
     ],
@@ -1027,8 +1056,7 @@
     "end_char": 2862,
     "document_sequence": 12,
     "course_codes": [
-      "CS7641",
-      "CS7646"
+      "CS7641"
     ],
     "professor": null,
     "source": "Blind (tech industry community)",
