@@ -1,0 +1,1707 @@
+{
+  "label": "before",
+  "started_at": "20261222T163201653648Z",
+  "complete": true,
+  "model": "openai/gpt-oss-120b",
+  "gate_threshold": 0.55,
+  "response_cache": false,
+  "successful_generation_calls": 15,
+  "fingerprints": {
+    "query.py": "a2e23692bc25087f98bad9a7b384450e7532d123bb579d61587528e4632adf81",
+    "embed_retrieve.py": "d35095a6bbded717a7ee0ac284e80bd8ec868978e7b47d2ecf07333cb39d9a1e",
+    "chunk.py": "ffda776e5a89abaf19c6f60f7b7054ccfde94f03ec64f28cc54f1c2c4447051e",
+    "questions.py": "d2fcba3385353f2655d995d34ba248ff0720d4e4a068d9ea6eac699c27cdcd8c",
+    "criteria.md": "a5d6d82438ece9cc606f47678020d27373d42f5dba691d273be0dc70de598e44",
+    "chunks.json": "bb1c1ff188007ee27cd77b689ae44dd21efa5a5416a5ab4b2a97fb0d1267cc4b",
+    "run_eval.py": "18c43b001f92d65a356b873a01d570b3a5769d93cdd8203e49c12f75add444b9"
+  },
+  "criteria_snapshot": "# Acceptance Criteria\n\nThese first three criteria are supplied by the assignment. The project already\nhas evaluation results, so this file is a retrospective checklist, not evidence\nthat criteria were set before those results were seen. Complete the author fields\nbefore running a new evaluation; retain the original results in the README.\n\n1. For at least 4 of my 5 test questions, the retrieved chunks include one\n   that contains the answer.\n\n   **Author rationale (required):** TODO: Explain why 4 of 5 fits these documents\n   and questions rather than a stricter or looser target.\n\n2. Every answer the system produces names at least one source document.\n\n   **Author rationale (required):** TODO: Explain the target and whether a document\n   named in the separate source panel counts. State how refusals are evaluated.\n\n3. When I ask a question my documents clearly don't cover, the relevance gate\n   stops it and the system returns \"I don't have enough information about\n   that\" — in at least 4 of 5 tries.\n\n   **Implementation difference:** The current refusal is exactly\n   `I don't have enough information on that.` Decide whether to adopt the\n   assignment wording or explicitly accept the existing wording before testing.\n\n   **Author rationale (required):** TODO: Explain why 4 of 5 is appropriate and\n   record the five out-of-scope questions used for the check.\n\n4. **Author-written chunk criterion (required):** TODO: Write an observable or\n   numeric criterion for chunk quality after reading the sample chunks.\n\n   **Author rationale (required):** TODO: Explain why this target fits the corpus.\n\n5. **Author-written criterion of your choice (required):** TODO: Write an\n   observable or numeric criterion about behavior you care about.\n\n   **Author rationale (required):** TODO: Explain why this target matters and why\n   it is neither too strict nor too loose.\n\n## Self-check procedure\n\nFor each completed sentence, ask a reviewer to describe exactly how they would\ntest it using only its wording. Record ambiguities and revise your own criteria.\nThe assignment explicitly requires the student to write criteria 4 and 5;\nthese placeholders preserve that authorship requirement.\n",
+  "questions": [
+    {
+      "run": 1,
+      "number": 1,
+      "question": "Is CS 7641 worth taking if I'm on an industry track, and what should I expect?",
+      "expects": "ML",
+      "answer": "Yes—students on an industry track are generally advised to take CS 7641.  All of the sources say it is the core “ML‑from‑data” class that employers expect for machine‑learning roles, making it more valuable for industry than the more classical AI course CS 6340【S1】【S3】.  \n\n**What to expect**\n\n* **Difficulty & workload** – It is described as “very hard” (difficulty 9/10) with a “high pressure” environment and typically requires 20 + hours of work per week【S3】.  \n* **Pass‑rate** – Many students fail, so the course is considered a “barrier” class【S3】.  \n* **Content focus** – It covers learning from data, the foundation for modern ML jobs, whereas CS 6340 focuses on search, planning, and CSPs【S1】.  \n\nOverall, if you aim for an ML‑related industry position, CS 7641 is considered essential despite its difficulty and time demands【S4】.",
+      "sources": [
+        "S1: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4015",
+        "S2: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_002 | distance 0.4039",
+        "S3: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_004 | distance 0.4160",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4362"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "date": "May 2026",
+            "professor": "",
+            "course_codes": "CS6340, CS7641",
+            "start_char": 0,
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "source": "Discord (GT CS Master's Server)",
+            "chunk_id": "07_001",
+            "end_char": 551,
+            "document_sequence": 7
+          },
+          "distance": 0.40153968334198
+        },
+        {
+          "text": "- Key insight: If you want to UNDERSTAND ML (not just use it), this is it\n**CS 6340 (AI - Doroudi)**\n- Pros: Well-taught, algorithms are fun, good for breadth\n- Cons: Less directly applicable to modern ML than 7641\n- Best for: Game AI, robotics, classical AI enthusiasts\n- Difficulty: 5/10 (conceptually easier than 7641)\n- Time: 10-12 hrs/week\n- Would I retake: Yes, it's enjoyable\n- Key insight: 7641 is harder but more essential for ML careers\n**CS 7646 (ML for Trading - Bhatia)**\n- Pros: Unique topic, real portfolio project, flexible\n- Cons: Disorganized, grading is a lottery, luck-dependent\n",
+          "metadata": {
+            "start_char": 494,
+            "end_char": 1093,
+            "document_sequence": 4,
+            "professor": "",
+            "source": "Reddit r/GATechCS",
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "date": "2026-05-10",
+            "chunk_id": "04_002",
+            "course_codes": "CS6340, CS7641, CS7646"
+          },
+          "distance": 0.40389424562454224
+        },
+        {
+          "text": "- Cons: VERY hard, most failed students, high pressure\n- Best for: Research PhD-track students\n- Difficulty: 9/10\n- Time: 20+ hrs/week\n- Would I retake: Only if going to PhD program\n- Key insight: This is a barrier course. If you pass, you know CS deeply.\n**Tier-ranked by usefulness for industry:**\n1. 7641 (ML) — necessary for any ML role\n2. 6505 (Algorithms) — if you want to work on systems\n3. 6340 (AI) — great but less directly applicable\n4. 7646 (Trading) — niche, only if finance is your path\n**My hot take:**\nIf I could only take one, it's 7641. ",
+          "metadata": {
+            "date": "2026-05-10",
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "course_codes": "CS6340, CS6505, CS7641, CS7646",
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "start_char": 1464,
+            "professor": "",
+            "chunk_id": "04_004",
+            "end_char": 2019,
+            "document_sequence": 4,
+            "source": "Reddit r/GATechCS"
+          },
+          "distance": 0.41599369049072266
+        },
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "document_sequence": 11,
+            "end_char": 3365,
+            "course_codes": "CS6340, CS6505, CS7641",
+            "date": "May 2026",
+            "professor": "Isbell",
+            "start_char": 2775,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "source": "Personal blog",
+            "chunk_id": "11_007",
+            "source_path": "documents/11_blog_7641_vs_6340.txt"
+          },
+          "distance": 0.43618035316467285
+        }
+      ],
+      "best_distance": 0.40153968334198,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 3.681358249988989
+    },
+    {
+      "run": 1,
+      "number": 2,
+      "question": "What is the difference between CS 7641 and CS 6340, and which should I take first?",
+      "expects": "7641",
+      "answer": "**Differences**  \n- **CS 7641 – Machine Learning** focuses on learning from data (supervised, unsupervised, reinforcement learning, neural networks, ensemble and Bayesian methods) and is considered the “harder, more essential” course for an ML career【S2】.  \n- **CS 6340 – AI Algorithms** concentrates on classic AI topics such as search, planning, and constraint‑satisfaction problems; it is more theory‑adjacent and is described as “great BUT… a nice supplement, not a replacement” for ML work【S4】.  \n\n**Which to take first**  \n- The personal blog recommends doing **7641 in your first semester** when you’re fresh, because it is the harder foundation course【S1】.  \n- After completing 7641, take **6340** (or in the same semester if you prefer) as a complementary, easier‑pace course that reinforces broader CS thinking【S1】.  \n\nSo, the main difference is that 7641 teaches data‑driven machine‑learning techniques, while 6340 teaches traditional AI algorithms, and the advised sequence is to take 7641 first, then 6340.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4084",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4299",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.5041",
+        "S4: 07_discord_CS_7641_Discussion.txt | chunk 07_002 | distance 0.5205"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "start_char": 2775,
+            "source": "Personal blog",
+            "course_codes": "CS6340, CS6505, CS7641",
+            "document_sequence": 11,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "date": "May 2026",
+            "professor": "Isbell",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "end_char": 3365,
+            "chunk_id": "11_007"
+          },
+          "distance": 0.40840649604797363
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "document_sequence": 11,
+            "end_char": 589,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "source": "Personal blog",
+            "course_codes": "CS6340, CS7641",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "start_char": 0,
+            "date": "May 2026",
+            "chunk_id": "11_001",
+            "professor": "Isbell"
+          },
+          "distance": 0.42994946241378784
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "start_char": 0,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "professor": "",
+            "document_sequence": 7,
+            "chunk_id": "07_001",
+            "course_codes": "CS6340, CS7641",
+            "date": "May 2026",
+            "source": "Discord (GT CS Master's Server)",
+            "end_char": 551
+          },
+          "distance": 0.5040541887283325
+        },
+        {
+          "text": "7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n**The pain is worth it:** I spent 20 hours on homework for 7641. I spent 12 hours on 6340 homework. But the 7641 homework actually taught me how to think about ML. The 6340 homework was \"implement this algorithm.\"\n**6340 is great BUT:** It's more CS-theory adjacent. If your goal is ML (which I assume it is if you're asking), 6340 is a nice supplement, not a replacement.\nUser B (1st semester):\nOkay but I'm scared I'll fail. ",
+          "metadata": {
+            "date": "May 2026",
+            "end_char": 978,
+            "professor": "",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "start_char": 404,
+            "chunk_id": "07_002",
+            "document_sequence": 7,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "course_codes": "CS6340, CS7641",
+            "source": "Discord (GT CS Master's Server)"
+          },
+          "distance": 0.5205343961715698
+        }
+      ],
+      "best_distance": 0.40840649604797363,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 0.9402511660009623
+    },
+    {
+      "run": 1,
+      "number": 3,
+      "question": "How do I recover if I bomb the first exam in CS 6505 Algorithms?",
+      "expects": "study group",
+      "answer": "If you bomb the first exam, the instructor suggests several ways to turn things around:\n\n1. **Form a study group** with classmates so you can work through problems together【S4】.  \n2. **Read the CLRS proofs deeply** instead of skimming; the exams test understanding, not memorization【S4】.  \n3. **Attend Prof. Goldberg’s office hours** to get direct help on the material【S4】.  \n4. Remember that the raw scores are **curved** (the median of 52 on Exam 2 became about 68 %), so you’re not alone and the curve can lift your grade【S4】.  \n\nThese steps are the recommended path to recover after a poor first‑exam performance.",
+      "sources": [
+        "S1: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_001 | distance 0.3957",
+        "S2: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_004 | distance 0.4828",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_002 | distance 0.5357",
+        "S4: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_003 | distance 0.5379"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Reddit Post: r/gatech\nTitle: \"CS 6505 (Algorithms) is destroying me. How do I even pass this?\"\nPosted: 2026-04-22\nUpvotes: 156\nPost:\nI'm a Master's student and took CS 6505 (Algorithms/Computability) with Goldberg. I've never been more stressed about a course. Here's my situation:\nExam 1: 48/100 (class median was 52)\nExam 2 (midterm): 52/100 (I improved slightly but still below median)\nHomework: 85% (okay)\nCurrent grade: D+ (hurting)\nThe course is:\n- NP-completeness proofs\n- Polynomial reduction\n- Approximation algorithms\n- Advanced graph algorithms\nThe problem: The textbook (CLRS) is dense. ",
+          "metadata": {
+            "end_char": 599,
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "chunk_id": "05_001",
+            "start_char": 0,
+            "document_sequence": 5,
+            "professor": "",
+            "source": "Reddit r/gatech",
+            "course_codes": "CS6505",
+            "date": "2026-04-22",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt"
+          },
+          "distance": 0.3957304358482361
+        },
+        {
+          "text": "The median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. Retook it the next year and did better, but honestly, it's designed for PhD students or people with theory backgrounds. If you don't plan on doing research, 6505 is a waste of your time. Take 7641 instead.\"\nANOTHER COMMENT (by got_a_C):\n\"I got a C in 6505. It was the worst semester of my life. But honestly, I learned more in that course than any other. The struggle was the point. If you can push through, the understanding sticks. ",
+          "metadata": {
+            "end_char": 1978,
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "chunk_id": "05_004",
+            "start_char": 1412,
+            "date": "2026-04-22",
+            "professor": "",
+            "document_sequence": 5,
+            "course_codes": "CS6505, CS7641",
+            "source": "Reddit r/gatech"
+          },
+          "distance": 0.48282963037490845
+        },
+        {
+          "text": "- CS 6505 (Algorithms)\n- CS 6291 (Computer Vision)\nThat's 36 credit hours of graduate-level courses. I was warned by an advisor: \"That's too much. You'll burn out.\"\nI ignored them because I wanted to graduate fast. By week 3, I realized I was drowning. I dropped CS 6505 and added it for spring. Best decision I made.\n**What I Learned About Workload:**\nGraduate CS courses are NOT like undergrad. Here's the reality:\n- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n",
+          "metadata": {
+            "start_char": 485,
+            "date": "April 2026",
+            "document_sequence": 6,
+            "source": "Personal blog",
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "end_char": 1047,
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "course_codes": "CS6291, CS6505, CS7641, CS7646",
+            "chunk_id": "06_002",
+            "professor": ""
+          },
+          "distance": 0.5356958508491516
+        },
+        {
+          "text": "I'm getting crushed.\nQuestions:\n1. Is there any way to recover?\n2. Should I drop?\n3. What's the curve like?\n---\nINSTRUCTOR RESPONSE (Prof. Goldberg):\nThe course is designed to be challenging. The exams require you to think, not memorize. If you're struggling, I recommend:\n1. Form study groups with classmates\n2. Read the CLRS proofs deeply, don't skim\n3. Come to my office hours\n4. The curve exists — don't panic at raw scores\nThe median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. ",
+          "metadata": {
+            "professor": "",
+            "start_char": 984,
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "source": "Reddit r/gatech",
+            "course_codes": "CS6505",
+            "chunk_id": "05_003",
+            "date": "2026-04-22",
+            "end_char": 1544,
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "document_sequence": 5
+          },
+          "distance": 0.5379214882850647
+        }
+      ],
+      "best_distance": 0.3957304358482361,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 0.6285134580102749
+    },
+    {
+      "run": 1,
+      "number": 4,
+      "question": "What is the recommended course load strategy for a Master's student, and which courses should I prioritize?",
+      "expects": "2 hard",
+      "answer": "**Recommended course‑load strategy**\n\n* Take **two hard courses and one medium‑difficulty course each semester** (about 18 credit hours).  This balances the workload and avoids the overload of three hard courses — e.g., (7641 + 6505 + 6300) or (7641 + 6340 + 6200) [**S1**].  \n* If you are a full‑time MS student, plan for **three semesters with two courses per semester** and fit an internship in; part‑time students spread the same load over 4–5 semesters [**S2**].\n\n**Courses to prioritize**\n\n* **CS 7641 (Machine Learning)** – described as “non‑negotiable” for an ML career and the top priority in multiple sources [**S2**, **S3**].  \n* **CS 6340 (Artificial Intelligence)** – offers broad, well‑taught AI knowledge and pairs well with 7641 in a balanced schedule [**S3**, **S4**].  \n* **CS 6200 (Operating Systems)** – provides a solid systems foundation and is recommended alongside 7641 and 6340 [**S3**].  \n\n**When to consider other courses**\n\n* Take **CS 6505 (Algorithms)**, **CS 7646 (Trading)**, or **CS 6476 (Computer Vision)** only if they align directly with your career goals; otherwise they are best avoided or skipped [**S3**].  \n* A “good” semester combination that follows the recommended load is **CS 7641 + CS 6340 + CS 6300 (Software Engineering)**, which balances heavy math with implementation work [**S4**].\n\nIn summary, follow a 2‑hard + 1‑medium course pattern each term, prioritize CS 7641,",
+      "sources": [
+        "S1: 10_survey_MS_CourseSelectionGuide.txt | chunk 10_002 | distance 0.3723",
+        "S2: 12_blind_MS_CareerReality.txt | chunk 12_003 | distance 0.4587",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_006 | distance 0.4783",
+        "S4: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_003 | distance 0.4881"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "CS 7646 (Trading): 8 mentions (hard but for different reasons — disorganization)\n4. CS 6476 (Vision): 4 mentions\nKey quote: \"6505 is designed to make you question your life choices. But if you pass, you've proved you can think.\" - PhD-track student\n**Question 3: How should students choose their course load?**\nMost common strategy:\n- Take 2 hard + 1 medium course per semester (18 credits)\n- Examples: (7641 + 6505 + 6300) or (7641 + 6340 + 6200)\n- Avoid: 3 hard courses (7641 + 6505 + 7646)\nTime estimates they reported:\n- Hard courses: 14-18 hrs/week\n- Medium courses: 10-13 hrs/week\n",
+          "metadata": {
+            "professor": "",
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "course_codes": "CS6200, CS6300, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "document_sequence": 10,
+            "end_char": 1287,
+            "source": "Crowdsourced survey",
+            "start_char": 700,
+            "chunk_id": "10_002",
+            "date": "May 2026",
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt"
+          },
+          "distance": 0.3722553849220276
+        },
+        {
+          "text": "- Prioritizing GPA over actual learning (students who got A's but couldn't code)\n- Skipping the hard courses (7641, 6505) for easier electives\n- Not building portfolio projects (grades alone don't get jobs)\n**Best strategy I saw:**\n- Full-time MS: 3 semesters, 2 courses per semester, 1 internship\n- Part-time MS: 4-5 semesters, 2 courses per semester, keep your job\n- Prioritize: 7641 (ML), then your domain of interest, then electives\n- Build 1-2 portfolio projects alongside courses\n- Network with TAs and professors (they have connections)\n**Would I do it again?**\nYes. ",
+          "metadata": {
+            "end_char": 1731,
+            "start_char": 1157,
+            "source": "Blind (tech industry community)",
+            "date": "May 2026",
+            "professor": "",
+            "course_codes": "CS6505, CS7641",
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "document_sequence": 12,
+            "chunk_id": "12_003"
+          },
+          "distance": 0.4586694836616516
+        },
+        {
+          "text": "Office hours are 80% PhD students, 20% Master's students (you'll feel out of place)\n**Courses I Recommend vs. Avoid:**\nTAKE:\n- CS 7641 (ML) — if you want an ML career, non-negotiable\n- CS 6340 (AI) — great breadth, well-taught\n- CS 6200 (OS) — solid systems foundation\nAVOID unless committed:\n- CS 6505 (Algorithms) — only if theory matters for your goals\n- CS 7646 (Trading) — only if you're interested in finance\n- CS 6476 (Computer Vision) — very project-heavy, time sink\nSKIP:\n- Courses without clear relevance to your goal (you don't have time for exploration)\n",
+          "metadata": {
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "professor": "",
+            "source": "Personal blog",
+            "start_char": 2257,
+            "course_codes": "CS6200, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "end_char": 2823,
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "document_sequence": 6,
+            "chunk_id": "06_006",
+            "date": "April 2026"
+          },
+          "distance": 0.4783318042755127
+        },
+        {
+          "text": "- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n- Theory courses (CS 6505, CS 6340) require proof-writing and mathematical thinking\n- There's minimal hand-holding compared to undergrad\n**Smart Course Combinations (18 credit hours = 3 courses):**\nGOOD combo:\n- CS 7641 (ML, heavy) + CS 6340 (AI, medium) + CS 6300 (SWE, lighter coding)\n→ Balances math-heavy with implementation\nBAD combo:\n- CS 6505 (theory) + CS 7641 (ML, theory-heavy) + CS 7646 (project-heavy)\n",
+          "metadata": {
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "course_codes": "CS6300, CS6340, CS6505, CS7641, CS7646",
+            "chunk_id": "06_003",
+            "document_sequence": 6,
+            "end_char": 1461,
+            "date": "April 2026",
+            "professor": "",
+            "source": "Personal blog",
+            "start_char": 902
+          },
+          "distance": 0.48813897371292114
+        }
+      ],
+      "best_distance": 0.3722553849220276,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 1.286695625007269
+    },
+    {
+      "run": 1,
+      "number": 5,
+      "question": "Which professors should I seek out for CS 7641 and CS 6340, and what are the downsides of other professors?",
+      "expects": "Isbell",
+      "answer": "I don't have enough information on that.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4251",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4393",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4773",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_008 | distance 0.4897"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "end_char": 3365,
+            "document_sequence": 11,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_007",
+            "start_char": 2775,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "date": "May 2026",
+            "professor": "Isbell",
+            "source": "Personal blog",
+            "course_codes": "CS6340, CS6505, CS7641"
+          },
+          "distance": 0.42511773109436035
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "professor": "Isbell",
+            "date": "May 2026",
+            "document_sequence": 11,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_001",
+            "end_char": 589,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "start_char": 0,
+            "source": "Personal blog",
+            "course_codes": "CS6340, CS7641"
+          },
+          "distance": 0.4393056631088257
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "professor": "",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_001",
+            "start_char": 0,
+            "end_char": 551,
+            "source": "Discord (GT CS Master's Server)",
+            "date": "May 2026",
+            "document_sequence": 7,
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "course_codes": "CS6340, CS7641"
+          },
+          "distance": 0.47729599475860596
+        },
+        {
+          "text": "- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\nSource: Personal blog\nDate: May 2026",
+          "metadata": {
+            "end_char": 3401,
+            "course_codes": "CS6340, CS6505",
+            "start_char": 3244,
+            "document_sequence": 11,
+            "date": "May 2026",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_008",
+            "professor": "Isbell",
+            "source": "Personal blog"
+          },
+          "distance": 0.4896981120109558
+        }
+      ],
+      "best_distance": 0.42511773109436035,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 0.8149160419998225
+    },
+    {
+      "run": 2,
+      "number": 1,
+      "question": "Is CS 7641 worth taking if I'm on an industry track, and what should I expect?",
+      "expects": "ML",
+      "answer": "Yes—students on an industry track are generally advised to take CS 7641.  It is described as the “foundation” for learning‑from‑data and the knowledge that employers expect for ML positions, whereas CS 6340 is useful but less directly applicable to modern ML work【S1】【S3】.  \n\n**What to expect**\n\n* **Difficulty & workload** – The course is rated very hard (9/10) and can require 20 + hours per week, with many students finding it pressure‑filled and a “barrier” course【S3】.  \n* **Content focus** – It covers core machine‑learning concepts (learning from data) rather than classical AI algorithms such as search or planning【S1】.  \n* **Career relevance** – It is ranked as the most useful CS‑764x class for industry jobs, considered necessary for any ML role【S3】.  \n\nSo, if you’re aiming for an ML‑focused industry career, CS 7641 is worth taking, but be prepared for a demanding, high‑effort semester.",
+      "sources": [
+        "S1: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4015",
+        "S2: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_002 | distance 0.4039",
+        "S3: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_004 | distance 0.4160",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4362"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "course_codes": "CS6340, CS7641",
+            "chunk_id": "07_001",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "professor": "",
+            "document_sequence": 7,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "end_char": 551,
+            "source": "Discord (GT CS Master's Server)",
+            "date": "May 2026",
+            "start_char": 0
+          },
+          "distance": 0.40153968334198
+        },
+        {
+          "text": "- Key insight: If you want to UNDERSTAND ML (not just use it), this is it\n**CS 6340 (AI - Doroudi)**\n- Pros: Well-taught, algorithms are fun, good for breadth\n- Cons: Less directly applicable to modern ML than 7641\n- Best for: Game AI, robotics, classical AI enthusiasts\n- Difficulty: 5/10 (conceptually easier than 7641)\n- Time: 10-12 hrs/week\n- Would I retake: Yes, it's enjoyable\n- Key insight: 7641 is harder but more essential for ML careers\n**CS 7646 (ML for Trading - Bhatia)**\n- Pros: Unique topic, real portfolio project, flexible\n- Cons: Disorganized, grading is a lottery, luck-dependent\n",
+          "metadata": {
+            "end_char": 1093,
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "start_char": 494,
+            "document_sequence": 4,
+            "date": "2026-05-10",
+            "source": "Reddit r/GATechCS",
+            "chunk_id": "04_002",
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "course_codes": "CS6340, CS7641, CS7646",
+            "professor": ""
+          },
+          "distance": 0.40389424562454224
+        },
+        {
+          "text": "- Cons: VERY hard, most failed students, high pressure\n- Best for: Research PhD-track students\n- Difficulty: 9/10\n- Time: 20+ hrs/week\n- Would I retake: Only if going to PhD program\n- Key insight: This is a barrier course. If you pass, you know CS deeply.\n**Tier-ranked by usefulness for industry:**\n1. 7641 (ML) — necessary for any ML role\n2. 6505 (Algorithms) — if you want to work on systems\n3. 6340 (AI) — great but less directly applicable\n4. 7646 (Trading) — niche, only if finance is your path\n**My hot take:**\nIf I could only take one, it's 7641. ",
+          "metadata": {
+            "date": "2026-05-10",
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "document_sequence": 4,
+            "professor": "",
+            "end_char": 2019,
+            "course_codes": "CS6340, CS6505, CS7641, CS7646",
+            "source": "Reddit r/GATechCS",
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "start_char": 1464,
+            "chunk_id": "04_004"
+          },
+          "distance": 0.41599369049072266
+        },
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "professor": "Isbell",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_007",
+            "end_char": 3365,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "source": "Personal blog",
+            "start_char": 2775,
+            "date": "May 2026",
+            "course_codes": "CS6340, CS6505, CS7641",
+            "document_sequence": 11
+          },
+          "distance": 0.43618035316467285
+        }
+      ],
+      "best_distance": 0.40153968334198,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 5.022866708008223
+    },
+    {
+      "run": 2,
+      "number": 2,
+      "question": "What is the difference between CS 7641 and CS 6340, and which should I take first?",
+      "expects": "7641",
+      "answer": "**Difference**\n\n- **CS 7641 – Machine Learning** focuses on learning from data: supervised and unsupervised learning, reinforcement learning, neural‑network basics, ensemble and Bayesian methods. It is the “hard” foundational course for modern ML work【S2】.  \n- **CS 6340 – AI Algorithms** concentrates on classic AI techniques such as search, planning, and constraint‑satisfaction problems. It is more theory‑adjacent and is described as a “nice supplement” rather than a replacement for 7641【S3】【S4】.  \n\n**Which to take first**\n\n- The consensus in the sources is to take **CS 7641 first** when you are fresh (ideally in your first semester) because it is harder but essential for ML jobs【S1】【S3】.  \n- **CS 6340** can be taken afterward as a complementary, easier‑pace course (or in the same semester if you prefer)【S1】.  \n\nSo, start with CS 7641, then follow with CS 6340.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4084",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4299",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.5041",
+        "S4: 07_discord_CS_7641_Discussion.txt | chunk 07_002 | distance 0.5205"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "chunk_id": "11_007",
+            "date": "May 2026",
+            "end_char": 3365,
+            "source": "Personal blog",
+            "start_char": 2775,
+            "document_sequence": 11,
+            "course_codes": "CS6340, CS6505, CS7641",
+            "professor": "Isbell",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "source_file": "11_blog_7641_vs_6340.txt"
+          },
+          "distance": 0.40840649604797363
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "end_char": 589,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "course_codes": "CS6340, CS7641",
+            "date": "May 2026",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "start_char": 0,
+            "chunk_id": "11_001",
+            "document_sequence": 11,
+            "source": "Personal blog",
+            "professor": "Isbell"
+          },
+          "distance": 0.42994946241378784
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "start_char": 0,
+            "professor": "",
+            "course_codes": "CS6340, CS7641",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "date": "May 2026",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "end_char": 551,
+            "chunk_id": "07_001",
+            "source": "Discord (GT CS Master's Server)",
+            "document_sequence": 7
+          },
+          "distance": 0.5040541887283325
+        },
+        {
+          "text": "7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n**The pain is worth it:** I spent 20 hours on homework for 7641. I spent 12 hours on 6340 homework. But the 7641 homework actually taught me how to think about ML. The 6340 homework was \"implement this algorithm.\"\n**6340 is great BUT:** It's more CS-theory adjacent. If your goal is ML (which I assume it is if you're asking), 6340 is a nice supplement, not a replacement.\nUser B (1st semester):\nOkay but I'm scared I'll fail. ",
+          "metadata": {
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "date": "May 2026",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "source": "Discord (GT CS Master's Server)",
+            "end_char": 978,
+            "start_char": 404,
+            "course_codes": "CS6340, CS7641",
+            "professor": "",
+            "document_sequence": 7,
+            "chunk_id": "07_002"
+          },
+          "distance": 0.5205343961715698
+        }
+      ],
+      "best_distance": 0.40840649604797363,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 12.22645383400959
+    },
+    {
+      "run": 2,
+      "number": 3,
+      "question": "How do I recover if I bomb the first exam in CS 6505 Algorithms?",
+      "expects": "study group",
+      "answer": "If you bomb the first exam, the instructor suggests several ways to recover:\n\n1. **Form a study group** with classmates so you can work through problems together.  \n2. **Read the CLRS proofs deeply** instead of skimming; the exams test understanding, not memorization.  \n3. **Attend Prof. Goldberg’s office hours** to get direct help on the material.  \n4. **Remember that a curve is applied** – raw scores are not the final grades (the median of 52 on Exam 2 curved to about 68 %).  \n\nThese steps are intended to help you improve your performance on the remaining assessments. [S4]",
+      "sources": [
+        "S1: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_001 | distance 0.3957",
+        "S2: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_004 | distance 0.4828",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_002 | distance 0.5357",
+        "S4: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_003 | distance 0.5379"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Reddit Post: r/gatech\nTitle: \"CS 6505 (Algorithms) is destroying me. How do I even pass this?\"\nPosted: 2026-04-22\nUpvotes: 156\nPost:\nI'm a Master's student and took CS 6505 (Algorithms/Computability) with Goldberg. I've never been more stressed about a course. Here's my situation:\nExam 1: 48/100 (class median was 52)\nExam 2 (midterm): 52/100 (I improved slightly but still below median)\nHomework: 85% (okay)\nCurrent grade: D+ (hurting)\nThe course is:\n- NP-completeness proofs\n- Polynomial reduction\n- Approximation algorithms\n- Advanced graph algorithms\nThe problem: The textbook (CLRS) is dense. ",
+          "metadata": {
+            "date": "2026-04-22",
+            "professor": "",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "source": "Reddit r/gatech",
+            "course_codes": "CS6505",
+            "end_char": 599,
+            "chunk_id": "05_001",
+            "document_sequence": 5,
+            "start_char": 0,
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt"
+          },
+          "distance": 0.3957304358482361
+        },
+        {
+          "text": "The median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. Retook it the next year and did better, but honestly, it's designed for PhD students or people with theory backgrounds. If you don't plan on doing research, 6505 is a waste of your time. Take 7641 instead.\"\nANOTHER COMMENT (by got_a_C):\n\"I got a C in 6505. It was the worst semester of my life. But honestly, I learned more in that course than any other. The struggle was the point. If you can push through, the understanding sticks. ",
+          "metadata": {
+            "end_char": 1978,
+            "date": "2026-04-22",
+            "source": "Reddit r/gatech",
+            "document_sequence": 5,
+            "start_char": 1412,
+            "professor": "",
+            "course_codes": "CS6505, CS7641",
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "chunk_id": "05_004",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt"
+          },
+          "distance": 0.48282963037490845
+        },
+        {
+          "text": "- CS 6505 (Algorithms)\n- CS 6291 (Computer Vision)\nThat's 36 credit hours of graduate-level courses. I was warned by an advisor: \"That's too much. You'll burn out.\"\nI ignored them because I wanted to graduate fast. By week 3, I realized I was drowning. I dropped CS 6505 and added it for spring. Best decision I made.\n**What I Learned About Workload:**\nGraduate CS courses are NOT like undergrad. Here's the reality:\n- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n",
+          "metadata": {
+            "end_char": 1047,
+            "professor": "",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "source": "Personal blog",
+            "course_codes": "CS6291, CS6505, CS7641, CS7646",
+            "date": "April 2026",
+            "document_sequence": 6,
+            "start_char": 485,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "chunk_id": "06_002"
+          },
+          "distance": 0.5356958508491516
+        },
+        {
+          "text": "I'm getting crushed.\nQuestions:\n1. Is there any way to recover?\n2. Should I drop?\n3. What's the curve like?\n---\nINSTRUCTOR RESPONSE (Prof. Goldberg):\nThe course is designed to be challenging. The exams require you to think, not memorize. If you're struggling, I recommend:\n1. Form study groups with classmates\n2. Read the CLRS proofs deeply, don't skim\n3. Come to my office hours\n4. The curve exists — don't panic at raw scores\nThe median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. ",
+          "metadata": {
+            "course_codes": "CS6505",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "chunk_id": "05_003",
+            "start_char": 984,
+            "date": "2026-04-22",
+            "document_sequence": 5,
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "source": "Reddit r/gatech",
+            "professor": "",
+            "end_char": 1544
+          },
+          "distance": 0.5379214882850647
+        }
+      ],
+      "best_distance": 0.3957304358482361,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 11.83993683400331
+    },
+    {
+      "run": 2,
+      "number": 4,
+      "question": "What is the recommended course load strategy for a Master's student, and which courses should I prioritize?",
+      "expects": "2 hard",
+      "answer": "**Course‑load strategy**\n\n* Take **two hard courses and one medium‑difficulty course each semester** (about 18 credit hours).  This pattern was the most common recommendation in the survey of MS students【S1】.  \n* For a full‑time MS program, students typically spread the work over **three semesters with two courses per semester** and fit an internship in the middle — this is the “best strategy” reported by industry‑focused respondents【S2】.  \n\n**Prioritized courses**\n\n* **CS 7641 (Machine Learning)** – described as “non‑negotiable” for an ML career and the top priority in the career‑oriented guide【S2】【S3】.  \n* **CS 6340 (Artificial Intelligence)** – praised for breadth and good teaching, and appears in the “good combo” of balanced courses【S3】【S4】.  \n* **CS 6200 (Operating Systems)** – recommended for a solid systems foundation【S3】.  \n\n**Secondary / domain‑specific courses**\n\n* After the core trio, choose courses that match your own domain interest (e.g., CS 6300 for software engineering, CS 6476 for vision, etc.)【S4】.  \n\n**Courses to avoid or take only if you’re committed**\n\n* **CS 6505 (Algorithms)** – skip unless theory is essential to your goals【S3】.  \n* **CS 7646 (Trading)** – only if you are specifically interested in finance【S3】.  \n* **CS 6476 (Computer Vision)** – very project‑heavy and time‑intensive; avoid unless you are committed to that area【S3】.  \n\n**Typical balanced semester example**\n\n* **CS 7641 (hard) + CS 6340 (medium) + CS 6300 (lighter coding)** – this combination balances math‑heavy and",
+      "sources": [
+        "S1: 10_survey_MS_CourseSelectionGuide.txt | chunk 10_002 | distance 0.3723",
+        "S2: 12_blind_MS_CareerReality.txt | chunk 12_003 | distance 0.4587",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_006 | distance 0.4783",
+        "S4: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_003 | distance 0.4881"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "CS 7646 (Trading): 8 mentions (hard but for different reasons — disorganization)\n4. CS 6476 (Vision): 4 mentions\nKey quote: \"6505 is designed to make you question your life choices. But if you pass, you've proved you can think.\" - PhD-track student\n**Question 3: How should students choose their course load?**\nMost common strategy:\n- Take 2 hard + 1 medium course per semester (18 credits)\n- Examples: (7641 + 6505 + 6300) or (7641 + 6340 + 6200)\n- Avoid: 3 hard courses (7641 + 6505 + 7646)\nTime estimates they reported:\n- Hard courses: 14-18 hrs/week\n- Medium courses: 10-13 hrs/week\n",
+          "metadata": {
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "course_codes": "CS6200, CS6300, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "source": "Crowdsourced survey",
+            "chunk_id": "10_002",
+            "start_char": 700,
+            "professor": "",
+            "document_sequence": 10,
+            "date": "May 2026",
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt",
+            "end_char": 1287
+          },
+          "distance": 0.3722553849220276
+        },
+        {
+          "text": "- Prioritizing GPA over actual learning (students who got A's but couldn't code)\n- Skipping the hard courses (7641, 6505) for easier electives\n- Not building portfolio projects (grades alone don't get jobs)\n**Best strategy I saw:**\n- Full-time MS: 3 semesters, 2 courses per semester, 1 internship\n- Part-time MS: 4-5 semesters, 2 courses per semester, keep your job\n- Prioritize: 7641 (ML), then your domain of interest, then electives\n- Build 1-2 portfolio projects alongside courses\n- Network with TAs and professors (they have connections)\n**Would I do it again?**\nYes. ",
+          "metadata": {
+            "date": "May 2026",
+            "chunk_id": "12_003",
+            "document_sequence": 12,
+            "professor": "",
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "start_char": 1157,
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "source": "Blind (tech industry community)",
+            "end_char": 1731,
+            "course_codes": "CS6505, CS7641"
+          },
+          "distance": 0.4586694836616516
+        },
+        {
+          "text": "Office hours are 80% PhD students, 20% Master's students (you'll feel out of place)\n**Courses I Recommend vs. Avoid:**\nTAKE:\n- CS 7641 (ML) — if you want an ML career, non-negotiable\n- CS 6340 (AI) — great breadth, well-taught\n- CS 6200 (OS) — solid systems foundation\nAVOID unless committed:\n- CS 6505 (Algorithms) — only if theory matters for your goals\n- CS 7646 (Trading) — only if you're interested in finance\n- CS 6476 (Computer Vision) — very project-heavy, time sink\nSKIP:\n- Courses without clear relevance to your goal (you don't have time for exploration)\n",
+          "metadata": {
+            "course_codes": "CS6200, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "date": "April 2026",
+            "source": "Personal blog",
+            "professor": "",
+            "end_char": 2823,
+            "document_sequence": 6,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "chunk_id": "06_006",
+            "start_char": 2257,
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt"
+          },
+          "distance": 0.4783318042755127
+        },
+        {
+          "text": "- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n- Theory courses (CS 6505, CS 6340) require proof-writing and mathematical thinking\n- There's minimal hand-holding compared to undergrad\n**Smart Course Combinations (18 credit hours = 3 courses):**\nGOOD combo:\n- CS 7641 (ML, heavy) + CS 6340 (AI, medium) + CS 6300 (SWE, lighter coding)\n→ Balances math-heavy with implementation\nBAD combo:\n- CS 6505 (theory) + CS 7641 (ML, theory-heavy) + CS 7646 (project-heavy)\n",
+          "metadata": {
+            "course_codes": "CS6300, CS6340, CS6505, CS7641, CS7646",
+            "start_char": 902,
+            "date": "April 2026",
+            "source": "Personal blog",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "chunk_id": "06_003",
+            "end_char": 1461,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "professor": "",
+            "document_sequence": 6
+          },
+          "distance": 0.48813897371292114
+        }
+      ],
+      "best_distance": 0.3722553849220276,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 5.515244875001372
+    },
+    {
+      "run": 2,
+      "number": 5,
+      "question": "Which professors should I seek out for CS 7641 and CS 6340, and what are the downsides of other professors?",
+      "expects": "Isbell",
+      "answer": "I don't have enough information on that.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4251",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4393",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4773",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_008 | distance 0.4897"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "start_char": 2775,
+            "document_sequence": 11,
+            "date": "May 2026",
+            "source": "Personal blog",
+            "professor": "Isbell",
+            "end_char": 3365,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_007",
+            "course_codes": "CS6340, CS6505, CS7641"
+          },
+          "distance": 0.42511773109436035
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "end_char": 589,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "course_codes": "CS6340, CS7641",
+            "start_char": 0,
+            "document_sequence": 11,
+            "chunk_id": "11_001",
+            "date": "May 2026",
+            "source": "Personal blog",
+            "professor": "Isbell"
+          },
+          "distance": 0.4393056631088257
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "course_codes": "CS6340, CS7641",
+            "chunk_id": "07_001",
+            "source": "Discord (GT CS Master's Server)",
+            "date": "May 2026",
+            "professor": "",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "start_char": 0,
+            "end_char": 551,
+            "document_sequence": 7
+          },
+          "distance": 0.47729599475860596
+        },
+        {
+          "text": "- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\nSource: Personal blog\nDate: May 2026",
+          "metadata": {
+            "document_sequence": 11,
+            "end_char": 3401,
+            "chunk_id": "11_008",
+            "start_char": 3244,
+            "date": "May 2026",
+            "source": "Personal blog",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "professor": "Isbell",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "course_codes": "CS6340, CS6505"
+          },
+          "distance": 0.4896981120109558
+        }
+      ],
+      "best_distance": 0.42511773109436035,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 14.019434250003542
+    },
+    {
+      "run": 3,
+      "number": 1,
+      "question": "Is CS 7641 worth taking if I'm on an industry track, and what should I expect?",
+      "expects": "ML",
+      "answer": "Yes—students on an industry track are generally advised to take CS 7641.  It is described as the “foundation” for learning‑from‑data and the knowledge that employers expect for ML positions, whereas CS 6340 is useful but less directly applicable to modern ML work【S1】【S3】.  \n\n**What to expect**\n\n* **Difficulty & workload** – The course is rated very hard (9/10) and can require 20 + hours per week, with many students finding it pressure‑filled and a “barrier” course【S3】.  \n* **Content focus** – It covers core machine‑learning concepts (learning from data) rather than classical AI algorithms covered in CS 6340【S1】.  \n* **Career relevance** – It is ranked as the most useful CS course for industry ML roles, placed first in a tier‑ranking of usefulness for industry【S3】.  \n\nSo, if you’re aiming for an ML‑focused industry career, CS 7641 is considered essential, but be prepared for a demanding workload and a steep learning curve.",
+      "sources": [
+        "S1: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4015",
+        "S2: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_002 | distance 0.4039",
+        "S3: 04_reddit_gatechcs_gradcoursecomparison.txt | chunk 04_004 | distance 0.4160",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4362"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "date": "May 2026",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_001",
+            "professor": "",
+            "source": "Discord (GT CS Master's Server)",
+            "course_codes": "CS6340, CS7641",
+            "document_sequence": 7,
+            "end_char": 551,
+            "start_char": 0
+          },
+          "distance": 0.40153968334198
+        },
+        {
+          "text": "- Key insight: If you want to UNDERSTAND ML (not just use it), this is it\n**CS 6340 (AI - Doroudi)**\n- Pros: Well-taught, algorithms are fun, good for breadth\n- Cons: Less directly applicable to modern ML than 7641\n- Best for: Game AI, robotics, classical AI enthusiasts\n- Difficulty: 5/10 (conceptually easier than 7641)\n- Time: 10-12 hrs/week\n- Would I retake: Yes, it's enjoyable\n- Key insight: 7641 is harder but more essential for ML careers\n**CS 7646 (ML for Trading - Bhatia)**\n- Pros: Unique topic, real portfolio project, flexible\n- Cons: Disorganized, grading is a lottery, luck-dependent\n",
+          "metadata": {
+            "professor": "",
+            "date": "2026-05-10",
+            "start_char": 494,
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "end_char": 1093,
+            "document_sequence": 4,
+            "course_codes": "CS6340, CS7641, CS7646",
+            "source": "Reddit r/GATechCS",
+            "chunk_id": "04_002"
+          },
+          "distance": 0.40389424562454224
+        },
+        {
+          "text": "- Cons: VERY hard, most failed students, high pressure\n- Best for: Research PhD-track students\n- Difficulty: 9/10\n- Time: 20+ hrs/week\n- Would I retake: Only if going to PhD program\n- Key insight: This is a barrier course. If you pass, you know CS deeply.\n**Tier-ranked by usefulness for industry:**\n1. 7641 (ML) — necessary for any ML role\n2. 6505 (Algorithms) — if you want to work on systems\n3. 6340 (AI) — great but less directly applicable\n4. 7646 (Trading) — niche, only if finance is your path\n**My hot take:**\nIf I could only take one, it's 7641. ",
+          "metadata": {
+            "chunk_id": "04_004",
+            "source_file": "04_reddit_gatechcs_gradcoursecomparison.txt",
+            "end_char": 2019,
+            "document_sequence": 4,
+            "source": "Reddit r/GATechCS",
+            "course_codes": "CS6340, CS6505, CS7641, CS7646",
+            "date": "2026-05-10",
+            "source_path": "documents/04_reddit_gatechcs_gradcoursecomparison.txt",
+            "professor": "",
+            "start_char": 1464
+          },
+          "distance": 0.41599369049072266
+        },
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "date": "May 2026",
+            "start_char": 2775,
+            "source": "Personal blog",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "document_sequence": 11,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "end_char": 3365,
+            "course_codes": "CS6340, CS6505, CS7641",
+            "professor": "Isbell",
+            "chunk_id": "11_007"
+          },
+          "distance": 0.43618035316467285
+        }
+      ],
+      "best_distance": 0.40153968334198,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 11.369782207999378
+    },
+    {
+      "run": 3,
+      "number": 2,
+      "question": "What is the difference between CS 7641 and CS 6340, and which should I take first?",
+      "expects": "7641",
+      "answer": "**Difference**\n\n- **CS 7641** is a machine‑learning course that covers supervised and unsupervised learning, reinforcement learning, neural‑network/deep‑learning basics, ensemble methods and Bayesian approaches [S2]. It is described as “hard” and the foundational “learning from data” course that employers expect for ML jobs [S3][S4].\n\n- **CS 6340** focuses on AI algorithms such as search, planning and constraint‑satisfaction problems and is more theory‑oriented [S3][S4]. It is considered “easier” and a “nice supplement” rather than a replacement for 7641 [S4].\n\n**Which to take first**\n\n- The personal blog advises doing **7641 first** (ideally in your first semester) because it is the harder, more essential course, and then taking **6340 later** as a complementary course (it can be taken in semester 1 or 2) [S1].  \n\nSo, take CS 7641 before CS 6340.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4084",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4299",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.5041",
+        "S4: 07_discord_CS_7641_Discussion.txt | chunk 07_002 | distance 0.5205"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "document_sequence": 11,
+            "date": "May 2026",
+            "start_char": 2775,
+            "source": "Personal blog",
+            "end_char": 3365,
+            "course_codes": "CS6340, CS6505, CS7641",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_007",
+            "professor": "Isbell"
+          },
+          "distance": 0.40840649604797363
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "chunk_id": "11_001",
+            "date": "May 2026",
+            "end_char": 589,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "professor": "Isbell",
+            "course_codes": "CS6340, CS7641",
+            "source": "Personal blog",
+            "start_char": 0,
+            "document_sequence": 11
+          },
+          "distance": 0.42994946241378784
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "professor": "",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "source": "Discord (GT CS Master's Server)",
+            "course_codes": "CS6340, CS7641",
+            "document_sequence": 7,
+            "date": "May 2026",
+            "chunk_id": "07_001",
+            "start_char": 0,
+            "end_char": 551,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt"
+          },
+          "distance": 0.5040541887283325
+        },
+        {
+          "text": "7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n**The pain is worth it:** I spent 20 hours on homework for 7641. I spent 12 hours on 6340 homework. But the 7641 homework actually taught me how to think about ML. The 6340 homework was \"implement this algorithm.\"\n**6340 is great BUT:** It's more CS-theory adjacent. If your goal is ML (which I assume it is if you're asking), 6340 is a nice supplement, not a replacement.\nUser B (1st semester):\nOkay but I'm scared I'll fail. ",
+          "metadata": {
+            "chunk_id": "07_002",
+            "document_sequence": 7,
+            "date": "May 2026",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "course_codes": "CS6340, CS7641",
+            "end_char": 978,
+            "professor": "",
+            "source": "Discord (GT CS Master's Server)",
+            "start_char": 404,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt"
+          },
+          "distance": 0.5205343961715698
+        }
+      ],
+      "best_distance": 0.40840649604797363,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 11.341649791997042
+    },
+    {
+      "run": 3,
+      "number": 3,
+      "question": "How do I recover if I bomb the first exam in CS 6505 Algorithms?",
+      "expects": "study group",
+      "answer": "If you bomb the first exam, the instructor suggests several ways to recover:\n\n1. **Form a study group** with classmates so you can work through problems together.  \n2. **Read the CLRS proofs deeply** instead of skimming; the exams test understanding, not memorization.  \n3. **Attend Prof. Goldberg’s office hours** to get direct help on the material.  \n4. **Remember that a curve is applied** – raw scores are not the final grades (the median 52 on Exam 2 curved to about 68 %).  \n\nThese steps are intended to help you improve your performance after a low first‑exam score【S4】.",
+      "sources": [
+        "S1: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_001 | distance 0.3957",
+        "S2: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_004 | distance 0.4828",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_002 | distance 0.5357",
+        "S4: 05_reddit_gatech_CS6505_struggling.txt | chunk 05_003 | distance 0.5379"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "Reddit Post: r/gatech\nTitle: \"CS 6505 (Algorithms) is destroying me. How do I even pass this?\"\nPosted: 2026-04-22\nUpvotes: 156\nPost:\nI'm a Master's student and took CS 6505 (Algorithms/Computability) with Goldberg. I've never been more stressed about a course. Here's my situation:\nExam 1: 48/100 (class median was 52)\nExam 2 (midterm): 52/100 (I improved slightly but still below median)\nHomework: 85% (okay)\nCurrent grade: D+ (hurting)\nThe course is:\n- NP-completeness proofs\n- Polynomial reduction\n- Approximation algorithms\n- Advanced graph algorithms\nThe problem: The textbook (CLRS) is dense. ",
+          "metadata": {
+            "chunk_id": "05_001",
+            "source": "Reddit r/gatech",
+            "date": "2026-04-22",
+            "professor": "",
+            "end_char": 599,
+            "document_sequence": 5,
+            "course_codes": "CS6505",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "start_char": 0
+          },
+          "distance": 0.3957304358482361
+        },
+        {
+          "text": "The median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. Retook it the next year and did better, but honestly, it's designed for PhD students or people with theory backgrounds. If you don't plan on doing research, 6505 is a waste of your time. Take 7641 instead.\"\nANOTHER COMMENT (by got_a_C):\n\"I got a C in 6505. It was the worst semester of my life. But honestly, I learned more in that course than any other. The struggle was the point. If you can push through, the understanding sticks. ",
+          "metadata": {
+            "chunk_id": "05_004",
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "professor": "",
+            "course_codes": "CS6505, CS7641",
+            "date": "2026-04-22",
+            "start_char": 1412,
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "document_sequence": 5,
+            "source": "Reddit r/gatech",
+            "end_char": 1978
+          },
+          "distance": 0.48282963037490845
+        },
+        {
+          "text": "- CS 6505 (Algorithms)\n- CS 6291 (Computer Vision)\nThat's 36 credit hours of graduate-level courses. I was warned by an advisor: \"That's too much. You'll burn out.\"\nI ignored them because I wanted to graduate fast. By week 3, I realized I was drowning. I dropped CS 6505 and added it for spring. Best decision I made.\n**What I Learned About Workload:**\nGraduate CS courses are NOT like undergrad. Here's the reality:\n- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n",
+          "metadata": {
+            "end_char": 1047,
+            "date": "April 2026",
+            "chunk_id": "06_002",
+            "source": "Personal blog",
+            "document_sequence": 6,
+            "start_char": 485,
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "course_codes": "CS6291, CS6505, CS7641, CS7646",
+            "professor": ""
+          },
+          "distance": 0.5356958508491516
+        },
+        {
+          "text": "I'm getting crushed.\nQuestions:\n1. Is there any way to recover?\n2. Should I drop?\n3. What's the curve like?\n---\nINSTRUCTOR RESPONSE (Prof. Goldberg):\nThe course is designed to be challenging. The exams require you to think, not memorize. If you're struggling, I recommend:\n1. Form study groups with classmates\n2. Read the CLRS proofs deeply, don't skim\n3. Come to my office hours\n4. The curve exists — don't panic at raw scores\nThe median on Exam 2 was 52, which curved to ~68%. So you're not alone.\n---\nTOP COMMENT (by CS_PhD_2024):\n\"Dropped it after exam 1. ",
+          "metadata": {
+            "start_char": 984,
+            "end_char": 1544,
+            "source": "Reddit r/gatech",
+            "source_file": "05_reddit_gatech_CS6505_struggling.txt",
+            "chunk_id": "05_003",
+            "professor": "",
+            "source_path": "documents/05_reddit_gatech_CS6505_struggling.txt",
+            "course_codes": "CS6505",
+            "date": "2026-04-22",
+            "document_sequence": 5
+          },
+          "distance": 0.5379214882850647
+        }
+      ],
+      "best_distance": 0.3957304358482361,
+      "gate_allowed": true,
+      "expects_match": true,
+      "elapsed_seconds": 11.946026290999725
+    },
+    {
+      "run": 3,
+      "number": 4,
+      "question": "What is the recommended course load strategy for a Master's student, and which courses should I prioritize?",
+      "expects": "2 hard",
+      "answer": "**Recommended course‑load strategy**\n\n* **Semester load:** Aim for about 18 credit hours (three courses) by taking **two hard courses and one medium‑difficulty course** each semester. This balances the heavy weekly time commitment of hard classes (≈14‑18 hrs) with the lighter load of a medium class (≈10‑13 hrs) and avoids the burnout of three hard courses [S1].  \n* **Alternative schedule:** If you prefer fewer courses per term, a full‑time MS can be completed in **3 semesters with two courses each** (plus an internship), while a part‑time MS can be spread over **4‑5 semesters with two courses each** [S2].\n\n**Courses to prioritize**\n\n1. **CS 7641 (Machine Learning)** – described as “non‑negotiable” for an ML career and the top priority in multiple sources [S2][S3].  \n2. **Domain‑relevant courses** – after 7641, choose courses that match your career focus, such as:  \n   * **CS 6340 (Artificial Intelligence)** – offers breadth and is well‑taught [S3][S4].  \n   * **CS 6200 (Operating Systems)** – provides a solid systems foundation [S3].  \n   * **CS 6300 (Software Engineering)** – a lighter coding course that pairs well with 7641 and 6340 in a balanced schedule [S4].  \n3. **Electives** – take electives that align with your specific interests after covering the core priorities [S2].\n\n**What to avoid**\n\n* Do **not** load a semester with three hard courses (e.g., 7641 + 6505 + 7646) [S1].  \n* Courses like **CS 6505 (Algorithms)**, **CS 7646 (Trading)**, and",
+      "sources": [
+        "S1: 10_survey_MS_CourseSelectionGuide.txt | chunk 10_002 | distance 0.3723",
+        "S2: 12_blind_MS_CareerReality.txt | chunk 12_003 | distance 0.4587",
+        "S3: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_006 | distance 0.4783",
+        "S4: 06_blog_MastersProgram_CoursePlanning.txt | chunk 06_003 | distance 0.4881"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "CS 7646 (Trading): 8 mentions (hard but for different reasons — disorganization)\n4. CS 6476 (Vision): 4 mentions\nKey quote: \"6505 is designed to make you question your life choices. But if you pass, you've proved you can think.\" - PhD-track student\n**Question 3: How should students choose their course load?**\nMost common strategy:\n- Take 2 hard + 1 medium course per semester (18 credits)\n- Examples: (7641 + 6505 + 6300) or (7641 + 6340 + 6200)\n- Avoid: 3 hard courses (7641 + 6505 + 7646)\nTime estimates they reported:\n- Hard courses: 14-18 hrs/week\n- Medium courses: 10-13 hrs/week\n",
+          "metadata": {
+            "chunk_id": "10_002",
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "document_sequence": 10,
+            "start_char": 700,
+            "end_char": 1287,
+            "date": "May 2026",
+            "course_codes": "CS6200, CS6300, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "professor": "",
+            "source": "Crowdsourced survey",
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt"
+          },
+          "distance": 0.3722553849220276
+        },
+        {
+          "text": "- Prioritizing GPA over actual learning (students who got A's but couldn't code)\n- Skipping the hard courses (7641, 6505) for easier electives\n- Not building portfolio projects (grades alone don't get jobs)\n**Best strategy I saw:**\n- Full-time MS: 3 semesters, 2 courses per semester, 1 internship\n- Part-time MS: 4-5 semesters, 2 courses per semester, keep your job\n- Prioritize: 7641 (ML), then your domain of interest, then electives\n- Build 1-2 portfolio projects alongside courses\n- Network with TAs and professors (they have connections)\n**Would I do it again?**\nYes. ",
+          "metadata": {
+            "start_char": 1157,
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "source": "Blind (tech industry community)",
+            "end_char": 1731,
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "chunk_id": "12_003",
+            "document_sequence": 12,
+            "date": "May 2026",
+            "course_codes": "CS6505, CS7641",
+            "professor": ""
+          },
+          "distance": 0.4586694836616516
+        },
+        {
+          "text": "Office hours are 80% PhD students, 20% Master's students (you'll feel out of place)\n**Courses I Recommend vs. Avoid:**\nTAKE:\n- CS 7641 (ML) — if you want an ML career, non-negotiable\n- CS 6340 (AI) — great breadth, well-taught\n- CS 6200 (OS) — solid systems foundation\nAVOID unless committed:\n- CS 6505 (Algorithms) — only if theory matters for your goals\n- CS 7646 (Trading) — only if you're interested in finance\n- CS 6476 (Computer Vision) — very project-heavy, time sink\nSKIP:\n- Courses without clear relevance to your goal (you don't have time for exploration)\n",
+          "metadata": {
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "source": "Personal blog",
+            "date": "April 2026",
+            "end_char": 2823,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "chunk_id": "06_006",
+            "start_char": 2257,
+            "professor": "",
+            "document_sequence": 6,
+            "course_codes": "CS6200, CS6340, CS6476, CS6505, CS7641, CS7646"
+          },
+          "distance": 0.4783318042755127
+        },
+        {
+          "text": "- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n- Theory courses (CS 6505, CS 6340) require proof-writing and mathematical thinking\n- There's minimal hand-holding compared to undergrad\n**Smart Course Combinations (18 credit hours = 3 courses):**\nGOOD combo:\n- CS 7641 (ML, heavy) + CS 6340 (AI, medium) + CS 6300 (SWE, lighter coding)\n→ Balances math-heavy with implementation\nBAD combo:\n- CS 6505 (theory) + CS 7641 (ML, theory-heavy) + CS 7646 (project-heavy)\n",
+          "metadata": {
+            "end_char": 1461,
+            "date": "April 2026",
+            "chunk_id": "06_003",
+            "course_codes": "CS6300, CS6340, CS6505, CS7641, CS7646",
+            "source": "Personal blog",
+            "start_char": 902,
+            "professor": "",
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "document_sequence": 6
+          },
+          "distance": 0.48813897371292114
+        }
+      ],
+      "best_distance": 0.3722553849220276,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 10.761867375011207
+    },
+    {
+      "run": 3,
+      "number": 5,
+      "question": "Which professors should I seek out for CS 7641 and CS 6340, and what are the downsides of other professors?",
+      "expects": "Isbell",
+      "answer": "I don't have enough information on that.",
+      "sources": [
+        "S1: 11_blog_7641_vs_6340.txt | chunk 11_007 | distance 0.4251",
+        "S2: 11_blog_7641_vs_6340.txt | chunk 11_001 | distance 0.4393",
+        "S3: 07_discord_CS_7641_Discussion.txt | chunk 07_001 | distance 0.4773",
+        "S4: 11_blog_7641_vs_6340.txt | chunk 11_008 | distance 0.4897"
+      ],
+      "retrieved_chunks": [
+        {
+          "text": "→ NO (industry-track): 7641 is essential, 6340 is optional but recommended.\n---\n**My Personal Take:**\nI did 7641 first semester (suffered but learned deeply).\nI did 6340 second semester (enjoyed it more, easier pace).\nIn retrospect, this order made sense. 7641 is the harder, more essential course. I was fresh and could handle it. 6340 was a nice relief that reinforced broader CS thinking.\nIf I were advising someone:\n- Do 7641 when you're fresh (ideally semester 1)\n- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\n",
+          "metadata": {
+            "professor": "Isbell",
+            "end_char": 3365,
+            "source": "Personal blog",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "start_char": 2775,
+            "document_sequence": 11,
+            "date": "May 2026",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_007",
+            "course_codes": "CS6340, CS6505, CS7641"
+          },
+          "distance": 0.42511773109436035
+        },
+        {
+          "text": "Blog Post: \"CS 7641 vs CS 6340: Which ML/AI course should you actually take?\"\nAuthor: Georgia Tech CS Master's Graduate (2025)\nDate: May 2026\nComparison:\nI took both 7641 and 6340 as a Master's student. Here's what they are and which one you should prioritize.\n**CS 7641 — Machine Learning (Supervised/Unsupervised/RL)**\nWhat it covers:\n- Supervised learning (regression, classification)\n- Unsupervised learning (clustering, dimensionality reduction)\n- Reinforcement learning (Q-learning, policy gradients)\n- Neural networks and deep learning intro\n- Ensemble methods, Bayesian approaches\n",
+          "metadata": {
+            "source": "Personal blog",
+            "document_sequence": 11,
+            "date": "May 2026",
+            "course_codes": "CS6340, CS7641",
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "chunk_id": "11_001",
+            "professor": "Isbell",
+            "end_char": 589,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "start_char": 0
+          },
+          "distance": 0.4393056631088257
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_001",
+            "course_codes": "CS6340, CS7641",
+            "source": "Discord (GT CS Master's Server)",
+            "end_char": 551,
+            "start_char": 0,
+            "professor": "",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "date": "May 2026",
+            "document_sequence": 7
+          },
+          "distance": 0.47729599475860596
+        },
+        {
+          "text": "- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\nSource: Personal blog\nDate: May 2026",
+          "metadata": {
+            "start_char": 3244,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "professor": "Isbell",
+            "course_codes": "CS6340, CS6505",
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "document_sequence": 11,
+            "source": "Personal blog",
+            "end_char": 3401,
+            "date": "May 2026",
+            "chunk_id": "11_008"
+          },
+          "distance": 0.4896981120109558
+        }
+      ],
+      "best_distance": 0.42511773109436035,
+      "gate_allowed": true,
+      "expects_match": false,
+      "elapsed_seconds": 13.109843832993647
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "Is the Georgia Tech housing lottery random?",
+      "gate_allowed": false,
+      "best_distance": 0.6668531894683838,
+      "answer": "I don't have enough information on that.",
+      "generation_called": false,
+      "retrieved_chunks": [
+        {
+          "text": "Blind Post: \"Georgia Tech CS Master's — Real talk about the program\"\nPosted: May 2026\nVotes: 145 upvotes\n---\nTitle: \"Worth the money? Honest take after finishing my degree\"\nPost:\nI just finished my CS Master's at Georgia Tech. Total cost: ~$35k over 2 years (part-time, taking 2 courses/semester). Here's my honest assessment.\n**Career outcome:**\nGot offered 3 jobs after graduation, all in ML/AI. Highest offer: $180k TC (San Francisco). Current: $165k TC (remote, Atlanta-based company). Previously: $120k TC before grad school.\n**Was it worth it?**\nYes, but with caveats.\n**What mattered:**\n1. CS 7641 on transcript (recruiters specifically asked about it)\n2. Projects I built for classes (portfolio matters more than GPA)\n3. Networking with classmates (2 of my job connections came from study groups)\n4. Time to build side projects while studying\n",
+          "metadata": {
+            "date": "May 2026",
+            "document_sequence": 12,
+            "source": "Blind (tech industry community)",
+            "start_char": 0,
+            "course_codes": "CS7641",
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "end_char": 851,
+            "chunk_id": "12_001",
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "professor": ""
+          },
+          "distance": 0.6668531894683838
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "start_char": 0,
+            "course_codes": "CS6340, CS7641",
+            "professor": "",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "date": "May 2026",
+            "source": "Discord (GT CS Master's Server)",
+            "document_sequence": 7,
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_001",
+            "end_char": 551
+          },
+          "distance": 0.727127730846405
+        },
+        {
+          "text": "Blog Post: \"Surviving Georgia Tech Master's Program: Course Selection & Time Management\"\nAuthor: Georgia Tech OMSA + CS Master's Student\nDate: April 2026\nExcerpt (Full Post):\nI'm finishing my second semester of a CS Master's degree at Georgia Tech. I also did a summer internship and worked part-time last semester. Here's what I've learned about course selection and surviving the workload.\n**The Mistake I Almost Made:**\nGoing into my first semester, I signed up for:\n- CS 7641 (ML)\n- CS 6505 (Algorithms)\n- CS 6291 (Computer Vision)\nThat's 36 credit hours of graduate-level courses. ",
+          "metadata": {
+            "source": "Personal blog",
+            "chunk_id": "06_001",
+            "start_char": 0,
+            "document_sequence": 6,
+            "course_codes": "CS6291, CS6505, CS7641",
+            "professor": "",
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "date": "April 2026",
+            "end_char": 586
+          },
+          "distance": 0.7481081485748291
+        },
+        {
+          "text": "Survey: \"Georgia Tech CS Master's Students Rate Their Courses\"\nCompiled from: r/GATechCS, Discord, Piazza, direct survey responses\nDate: May 2026\nResponses: 62 Master's students\n---\n**Question 1: Which course should every MS student take?**\nResponses ranked by frequency:\n- CS 7641 (ML): 58 mentions (94%)\n- CS 6340 (AI): 28 mentions (45%)\n- CS 6200 (OS): 22 mentions (35%)\n- CS 6505 (Algorithms): 19 mentions (31%, but divisive)\nKey quote: \"7641 is the only course that pays dividends after graduation. Do it.\" - Industry intern\n**Question 2: What's the hardest course at Tech (Master's level)?**\n1. CS 6505 (Algorithms): 31 mentions\n2. CS 7641 (ML): 19 mentions (people found it hard, but fair)\n3. CS 7646 (Trading): 8 mentions (hard but for different reasons — disorganization)\n4. CS 6476 (Vision): 4 mentions\n",
+          "metadata": {
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "end_char": 813,
+            "document_sequence": 10,
+            "source": "Crowdsourced survey",
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt",
+            "chunk_id": "10_001",
+            "start_char": 0,
+            "course_codes": "CS6200, CS6340, CS6476, CS6505, CS7641, CS7646",
+            "date": "May 2026",
+            "professor": ""
+          },
+          "distance": 0.7709299325942993
+        }
+      ]
+    },
+    {
+      "question": "What are the lunch wait times at Commons dining hall?",
+      "gate_allowed": false,
+      "best_distance": 0.7720823287963867,
+      "answer": "I don't have enough information on that.",
+      "generation_called": false,
+      "retrieved_chunks": [
+        {
+          "text": "7641 is designed for full-time students. The exams are timed and require deep understanding, not quick solutions.\nBut some people do it:\n- Start homework first day it drops\n- Go to office hours even if just to listen\n- Use fall semester (lighter load) to do it\n- Or do it solo-course semester\nI wouldn't recommend it. Better to add an extra semester than to crush 7641 while working full-time.\n---\nSource: Discord (GT CS Master's Server)\nDate: May 2026",
+          "metadata": {
+            "start_char": 2143,
+            "course_codes": "CS7641",
+            "date": "May 2026",
+            "chunk_id": "07_006",
+            "document_sequence": 7,
+            "end_char": 2595,
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "professor": "",
+            "source": "Discord (GT CS Master's Server)"
+          },
+          "distance": 0.7720823287963867
+        },
+        {
+          "text": "- Goldberg (CS 6505): 4.5/5 (intimidating but rewarding, fair grading)\nProblematic:\n- Bhatia (CS 7646): 3.2/5 (disorganized, great topic, rough execution)\n---\nSource: Crowdsourced survey\nSample size: 62 Master's students\nDate range: Spring 2026",
+          "metadata": {
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt",
+            "document_sequence": 10,
+            "course_codes": "CS6505, CS7646",
+            "chunk_id": "10_006",
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "professor": "",
+            "source": "Crowdsourced survey",
+            "end_char": 2842,
+            "date": "May 2026",
+            "start_char": 2598
+          },
+          "distance": 0.7924071550369263
+        },
+        {
+          "text": "- Try to solve them without looking at solutions first\nFinal week:\n- 3-4 practice exams under timed conditions (2 hrs)\n- Identify gaps (algorithm A vs B — when do I choose each?)\n- Office hours to ask clarifying questions\n**What didn't help:**\n- Memorizing formulas (waste of time)\n- Watching YouTube tutorials (too passive)\n- Only doing homework (homework is simpler than exams)\n- Cramming the night before (you'll blank on conceptual stuff)\n**The math barrier:**\nIf you haven't done linear algebra and probability in years, you might struggle. ",
+          "metadata": {
+            "source": "Reddit r/gatech",
+            "source_file": "08_reddit_CS7641_ExamTips.txt",
+            "course_codes": "CS7641",
+            "professor": "",
+            "source_path": "documents/08_reddit_CS7641_ExamTips.txt",
+            "start_char": 1317,
+            "document_sequence": 8,
+            "end_char": 1863,
+            "chunk_id": "08_004",
+            "date": "2026-04-05"
+          },
+          "distance": 0.8111469745635986
+        },
+        {
+          "text": "If you give 7641 15 hours a week, you'll pass. If you give it 5 hours, you'll struggle.\nUser C (Master's advisor):\nCo-signing this. We tell students: if you have time for one course, make it 7641. Everything else is supporting.\nThe grad recruiters at tech companies (FAANG, quant firms) want to see 7641 on your transcript. They don't care about 6340.\nUser B:\nAlright, I'm convinced. But how do I balance it with other courses?\nUser A:\nTake 7641 + 1 medium course. Don't stack it with 6505 (too hard) or 7646 (project hell).\nGood pairings:\n- 7641 + 6340 (both math-heavy, different flavors)\n",
+          "metadata": {
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "document_sequence": 7,
+            "date": "May 2026",
+            "start_char": 1226,
+            "professor": "",
+            "course_codes": "CS6340, CS6505, CS7641, CS7646",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_004",
+            "end_char": 1817,
+            "source": "Discord (GT CS Master's Server)"
+          },
+          "distance": 0.8122274875640869
+        }
+      ]
+    },
+    {
+      "question": "How much does a Georgia Tech campus parking permit cost?",
+      "gate_allowed": true,
+      "best_distance": 0.5401812195777893,
+      "answer": null,
+      "generation_called": false,
+      "retrieved_chunks": [
+        {
+          "text": "Blind Post: \"Georgia Tech CS Master's — Real talk about the program\"\nPosted: May 2026\nVotes: 145 upvotes\n---\nTitle: \"Worth the money? Honest take after finishing my degree\"\nPost:\nI just finished my CS Master's at Georgia Tech. Total cost: ~$35k over 2 years (part-time, taking 2 courses/semester). Here's my honest assessment.\n**Career outcome:**\nGot offered 3 jobs after graduation, all in ML/AI. Highest offer: $180k TC (San Francisco). Current: $165k TC (remote, Atlanta-based company). Previously: $120k TC before grad school.\n**Was it worth it?**\nYes, but with caveats.\n**What mattered:**\n1. CS 7641 on transcript (recruiters specifically asked about it)\n2. Projects I built for classes (portfolio matters more than GPA)\n3. Networking with classmates (2 of my job connections came from study groups)\n4. Time to build side projects while studying\n",
+          "metadata": {
+            "chunk_id": "12_001",
+            "source": "Blind (tech industry community)",
+            "end_char": 851,
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "course_codes": "CS7641",
+            "professor": "",
+            "document_sequence": 12,
+            "date": "May 2026",
+            "start_char": 0
+          },
+          "distance": 0.5401812195777893
+        },
+        {
+          "text": "Blog Post: \"Surviving Georgia Tech Master's Program: Course Selection & Time Management\"\nAuthor: Georgia Tech OMSA + CS Master's Student\nDate: April 2026\nExcerpt (Full Post):\nI'm finishing my second semester of a CS Master's degree at Georgia Tech. I also did a summer internship and worked part-time last semester. Here's what I've learned about course selection and surviving the workload.\n**The Mistake I Almost Made:**\nGoing into my first semester, I signed up for:\n- CS 7641 (ML)\n- CS 6505 (Algorithms)\n- CS 6291 (Computer Vision)\nThat's 36 credit hours of graduate-level courses. ",
+          "metadata": {
+            "chunk_id": "06_001",
+            "professor": "",
+            "date": "April 2026",
+            "source": "Personal blog",
+            "course_codes": "CS6291, CS6505, CS7641",
+            "end_char": 586,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "document_sequence": 6,
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "start_char": 0
+          },
+          "distance": 0.5970458984375
+        },
+        {
+          "text": "Discord Transcript: Georgia Tech CS Master's Community\nChannel: #course-selection\nThread: \"Is 7641 really worth the pain? Should I just take 6340?\"\nDate: May 2026\n---\nUser A (2nd semester):\nNot a quick answer but: Yes, take 7641. I was also considering skipping it and just doing 6340. But here's why 7641 matters:\n**7641 is hard but it's the foundation.** 6340 is AI algorithms (search, planning, CSP). 7641 is learning from data (the thing everyone actually does). If you want an ML job, employers basically expect you to have 7641-level knowledge.\n",
+          "metadata": {
+            "document_sequence": 7,
+            "professor": "",
+            "start_char": 0,
+            "chunk_id": "07_001",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "end_char": 551,
+            "course_codes": "CS6340, CS7641",
+            "source": "Discord (GT CS Master's Server)",
+            "date": "May 2026",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt"
+          },
+          "distance": 0.6992233991622925
+        },
+        {
+          "text": "- Each course needs 12-15 hours/week of outside work\n- \"Lab\" courses (CS 7641, CS 7646) require programming from scratch, not guided assignments\n- Theory courses (CS 6505, CS 6340) require proof-writing and mathematical thinking\n- There's minimal hand-holding compared to undergrad\n**Smart Course Combinations (18 credit hours = 3 courses):**\nGOOD combo:\n- CS 7641 (ML, heavy) + CS 6340 (AI, medium) + CS 6300 (SWE, lighter coding)\n→ Balances math-heavy with implementation\nBAD combo:\n- CS 6505 (theory) + CS 7641 (ML, theory-heavy) + CS 7646 (project-heavy)\n",
+          "metadata": {
+            "chunk_id": "06_003",
+            "date": "April 2026",
+            "professor": "",
+            "source_path": "documents/06_blog_MastersProgram_CoursePlanning.txt",
+            "end_char": 1461,
+            "start_char": 902,
+            "source_file": "06_blog_MastersProgram_CoursePlanning.txt",
+            "source": "Personal blog",
+            "course_codes": "CS6300, CS6340, CS6505, CS7641, CS7646",
+            "document_sequence": 6
+          },
+          "distance": 0.7433215379714966
+        }
+      ]
+    },
+    {
+      "question": "When does the campus swimming pool open on Sundays?",
+      "gate_allowed": false,
+      "best_distance": 0.7254542112350464,
+      "answer": "I don't have enough information on that.",
+      "generation_called": false,
+      "retrieved_chunks": [
+        {
+          "text": "Not recommended if: You want an easy elective or haven't done proof-based math before\nBest for: Students serious about ML research or industry roles\n---\nSource: Rate My Professors\nDate Retrieved: 2026-05-15\nClass: CS 7641\nSemester: Spring 2026",
+          "metadata": {
+            "end_char": 1107,
+            "start_char": 864,
+            "source_path": "documents/01_ratemyprofs_CS7641_Isbell.txt",
+            "professor": "Isbell",
+            "date": "2026-05-15",
+            "document_sequence": 1,
+            "course_codes": "CS7641",
+            "source": "Rate My Professors",
+            "source_file": "01_ratemyprofs_CS7641_Isbell.txt",
+            "chunk_id": "01_003"
+          },
+          "distance": 0.7254542112350464
+        },
+        {
+          "text": "- Do 6340 as a complementary course (semester 1 or 2, doesn't matter)\n- Skip CS 6505 unless PhD-track or masochistic\n---\nSource: Personal blog\nDate: May 2026",
+          "metadata": {
+            "source": "Personal blog",
+            "course_codes": "CS6340, CS6505",
+            "document_sequence": 11,
+            "source_file": "11_blog_7641_vs_6340.txt",
+            "end_char": 3401,
+            "source_path": "documents/11_blog_7641_vs_6340.txt",
+            "date": "May 2026",
+            "chunk_id": "11_008",
+            "professor": "Isbell",
+            "start_char": 3244
+          },
+          "distance": 0.7621203064918518
+        },
+        {
+          "text": "7641 is designed for full-time students. The exams are timed and require deep understanding, not quick solutions.\nBut some people do it:\n- Start homework first day it drops\n- Go to office hours even if just to listen\n- Use fall semester (lighter load) to do it\n- Or do it solo-course semester\nI wouldn't recommend it. Better to add an extra semester than to crush 7641 while working full-time.\n---\nSource: Discord (GT CS Master's Server)\nDate: May 2026",
+          "metadata": {
+            "document_sequence": 7,
+            "professor": "",
+            "source": "Discord (GT CS Master's Server)",
+            "source_path": "documents/07_discord_CS_7641_Discussion.txt",
+            "course_codes": "CS7641",
+            "date": "May 2026",
+            "source_file": "07_discord_CS_7641_Discussion.txt",
+            "chunk_id": "07_006",
+            "end_char": 2595,
+            "start_char": 2143
+          },
+          "distance": 0.7706525921821594
+        },
+        {
+          "text": "CS 7646 (Trading): 8 mentions (hard but for different reasons — disorganization)\n4. CS 6476 (Vision): 4 mentions\nKey quote: \"6505 is designed to make you question your life choices. But if you pass, you've proved you can think.\" - PhD-track student\n**Question 3: How should students choose their course load?**\nMost common strategy:\n- Take 2 hard + 1 medium course per semester (18 credits)\n- Examples: (7641 + 6505 + 6300) or (7641 + 6340 + 6200)\n- Avoid: 3 hard courses (7641 + 6505 + 7646)\nTime estimates they reported:\n- Hard courses: 14-18 hrs/week\n- Medium courses: 10-13 hrs/week\n",
+          "metadata": {
+            "start_char": 700,
+            "source": "Crowdsourced survey",
+            "document_sequence": 10,
+            "date": "May 2026",
+            "source_file": "10_survey_MS_CourseSelectionGuide.txt",
+            "chunk_id": "10_002",
+            "professor": "",
+            "end_char": 1287,
+            "source_path": "documents/10_survey_MS_CourseSelectionGuide.txt",
+            "course_codes": "CS6200, CS6300, CS6340, CS6476, CS6505, CS7641, CS7646"
+          },
+          "distance": 0.7901027202606201
+        }
+      ]
+    },
+    {
+      "question": "What documents do I need to renew my passport?",
+      "gate_allowed": false,
+      "best_distance": 0.853979766368866,
+      "answer": "I don't have enough information on that.",
+      "generation_called": false,
+      "retrieved_chunks": [
+        {
+          "text": "Piazza Post: CS 7641 (Machine Learning)\nOriginal Question: \"How much should we memorize vs understand?\"\nPosted: April 2026\nInstructor Response Votes: 287 endorsements\n---\nSTUDENT QUESTION:\nOn the exam, will we be given formulas or expected to derive them? How much memorization is there?\n---\nINSTRUCTOR RESPONSE (Prof. Isbell):\nGreat question. The short answer: Memorization is the WRONG approach. The long answer follows.\n**What you will have on the exam:**\n- Formula sheet: Yes, one page (both sides). Includes matrix operations, probability distributions, some common ML formulas.\n",
+          "metadata": {
+            "chunk_id": "09_001",
+            "end_char": 584,
+            "start_char": 0,
+            "date": "April 2026",
+            "source_file": "09_piazza_CS7641_StudyGuidance.txt",
+            "course_codes": "CS7641",
+            "document_sequence": 9,
+            "professor": "",
+            "source_path": "documents/09_piazza_CS7641_StudyGuidance.txt",
+            "source": "Piazza (CS 7641 Course Forum)"
+          },
+          "distance": 0.853979766368866
+        },
+        {
+          "text": "Reddit Post: r/gatech\nTitle: \"CS 7641 exams: What actually matters and how to study\"\nPosted: 2026-04-05\nUpvotes: 189\nPost:\nJust finished 7641 and want to give back to future students. I got an A and here's what I learned about exam prep.\n**What 7641 exams test:**\nThey're NOT about:\n- Memorizing algorithms\n- Knowing specific implementation tricks\n- Getting perfect homework grades\nThey ARE about:\n- Understanding WHY algorithms work (not just how)\n- Deriving concepts from first principles\n- Applying algorithms to NEW problems you haven't seen\n",
+          "metadata": {
+            "chunk_id": "08_001",
+            "source": "Reddit r/gatech",
+            "document_sequence": 8,
+            "professor": "",
+            "course_codes": "CS7641",
+            "start_char": 0,
+            "source_file": "08_reddit_CS7641_ExamTips.txt",
+            "end_char": 546,
+            "source_path": "documents/08_reddit_CS7641_ExamTips.txt",
+            "date": "2026-04-05"
+          },
+          "distance": 0.8717997074127197
+        },
+        {
+          "text": "This gave me: ML foundation + systems knowledge + research experience + portfolio projects.\n**TL;DR:**\n- Get your 7641 + domain-specific courses\n- Build projects\n- Network\n- Don't get caught up in GPA\n- The degree is an accelerant, not a guarantee\n---\nSource: Blind (tech industry community)\nDate: May 2026",
+          "metadata": {
+            "chunk_id": "12_006",
+            "date": "May 2026",
+            "end_char": 2862,
+            "professor": "",
+            "source_file": "12_blind_MS_CareerReality.txt",
+            "source": "Blind (tech industry community)",
+            "start_char": 2556,
+            "course_codes": "CS7641",
+            "source_path": "documents/12_blind_MS_CareerReality.txt",
+            "document_sequence": 12
+          },
+          "distance": 0.8763040900230408
+        },
+        {
+          "text": "Not recommended if: You want an easy elective or haven't done proof-based math before\nBest for: Students serious about ML research or industry roles\n---\nSource: Rate My Professors\nDate Retrieved: 2026-05-15\nClass: CS 7641\nSemester: Spring 2026",
+          "metadata": {
+            "end_char": 1107,
+            "date": "2026-05-15",
+            "course_codes": "CS7641",
+            "source_file": "01_ratemyprofs_CS7641_Isbell.txt",
+            "chunk_id": "01_003",
+            "document_sequence": 1,
+            "source": "Rate My Professors",
+            "professor": "Isbell",
+            "source_path": "documents/01_ratemyprofs_CS7641_Isbell.txt",
+            "start_char": 864
+          },
+          "distance": 0.88865727186203
+        }
+      ]
+    }
+  ],
+  "chunk_stats": {
+    "count": 65,
+    "minimum": 157,
+    "maximum": 851,
+    "average": 549.8615384615384,
+    "lengths_by_id": {
+      "01_001": 555,
+      "01_002": 578,
+      "01_003": 243,
+      "02_001": 572,
+      "02_002": 470,
+      "02_003": 550,
+      "03_001": 600,
+      "03_002": 570,
+      "03_003": 483,
+      "04_001": 595,
+      "04_002": 599,
+      "04_003": 599,
+      "04_004": 555,
+      "04_005": 306,
+      "05_001": 599,
+      "05_002": 614,
+      "05_003": 560,
+      "05_004": 566,
+      "05_005": 591,
+      "06_001": 586,
+      "06_002": 562,
+      "06_003": 559,
+      "06_004": 583,
+      "06_005": 577,
+      "06_006": 566,
+      "06_007": 549,
+      "06_008": 278,
+      "07_001": 551,
+      "07_002": 574,
+      "07_003": 540,
+      "07_004": 591,
+      "07_005": 589,
+      "07_006": 452,
+      "08_001": 546,
+      "08_002": 573,
+      "08_003": 576,
+      "08_004": 546,
+      "08_005": 599,
+      "08_006": 728,
+      "08_007": 598,
+      "09_001": 584,
+      "09_002": 595,
+      "09_003": 593,
+      "09_004": 563,
+      "09_005": 306,
+      "10_001": 813,
+      "10_002": 587,
+      "10_003": 692,
+      "10_004": 588,
+      "10_005": 576,
+      "10_006": 244,
+      "11_001": 589,
+      "11_002": 558,
+      "11_003": 585,
+      "11_004": 558,
+      "11_005": 590,
+      "11_006": 568,
+      "11_007": 590,
+      "11_008": 157,
+      "12_001": 851,
+      "12_002": 571,
+      "12_003": 574,
+      "12_004": 597,
+      "12_005": 578,
+      "12_006": 306
+    }
+  },
+  "files_unchanged_during_run": true
+}

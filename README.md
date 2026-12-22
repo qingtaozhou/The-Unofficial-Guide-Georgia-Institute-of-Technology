@@ -35,6 +35,149 @@ The chunker also tries to preserve tier/ranking sections and numbered-list block
 
 **Final chunk count:** 65 chunks across 12 documents.
 
+## Milestone 1: Run the Existing Pipeline
+
+This project uses its own Georgia Tech course-advice corpus: 12 local documents
+in `documents/`, including short professor reviews and longer discussions,
+planning guides, and study advice. Read documents 01, 05, 06, and 09 to compare
+review-style facts with advice spread across paragraphs and numbered lists.
+These sources are informal perspectives, not verified official course policy.
+
+Unlike the assignment starter, this repository does not contain `corpora/`,
+`config.py`, or an `app.py index` command. Use this project's actual commands:
+
+```bash
+python3 -m pip install -r requirements.txt
+# Add GROQ_API_KEY to .env locally, then:
+python3 ingest.py
+python3 chunk.py --output chunks.json
+python3 verify_chunks.py
+python3 embed_retrieve.py --build
+python3 query.py --question "Is CS 7641 worth taking for industry ML?"
+python3 app.py
+```
+
+Use a Python environment with the dependencies installed. On this machine,
+`/opt/anaconda3/bin/python` is that interpreter. See [RUNNING.md](RUNNING.md)
+for port configuration, model configuration, and the distinction between local
+checks and generation requests that send retrieved text to Groq.
+
+**Verification record:** A generic request to `openai/gpt-oss-120b` succeeded
+during setup. The existing Evaluation Report records earlier end-to-end results;
+a fresh end-to-end run with the replacement model has not been verified here.
+Record the command, date, answer, and sources when performing that new run.
+
+**Special activity:** The requested `advice_threads` chunk count cannot be
+reported from this repository because that starter corpus is absent. The 65
+chunks in this project's corpus are a different measurement.
+
+## Milestone 2: Questions and Acceptance Criteria
+
+[questions.py](questions.py) stores the five questions already used in the
+Evaluation Report, each with a short `expects` phrase. These were migrated after
+the original evaluation; the phrases are retrospective checks. A matching phrase
+is only a quick check, not proof that an answer is correct or supported.
+
+[criteria.md](criteria.md) contains the three assignment-supplied criteria and
+spaces for the two student-written criteria and all five rationales. The
+assignment says the student must write the two additional criteria. Complete
+those fields and resolve the documented refusal-wording difference before the
+next evaluation. Review each criterion by asking another person to describe
+exactly how they would test it from its sentence alone.
+
+## Milestone 3: Chunking Decisions and Inspection
+
+The current implementation uses `chunk_text()` in [chunk.py](chunk.py), with a
+600-character target and 100-character overlap. It prefers readable boundaries
+and protects tier sections and numbered lists. The earlier 300/50 configuration
+split related recovery advice too aggressively, as described in Chunking
+Strategy. This is an existing design decision, not a newly measured comparison
+against the assignment's 800-character starter.
+
+The stored `chunks.json` contains **65 chunks**, averaging **549.9 characters**, with a minimum of **157** and maximum of **851**. Protected blocks can exceed the 600-character target. These figures describe the stored output, not retrieval accuracy.
+
+## Sample Chunks
+
+These are verbatim stored chunks produced by `chunk_text()` through the
+`chunk.py` pipeline. Each includes its source filename and chunk ID so it can be
+checked against `chunks.json`. The filenames and surrounding labels are metadata;
+they are not additional text inserted into the chunk.
+
+### Sample 1: 01_001
+
+Source: `documents/01_ratemyprofs_CS7641_Isbell.txt`. Function: `chunk_text()` in `chunk.py`.
+
+```text
+Professor: Isbell, Charles
+Subject: CS 7641 (Machine Learning)
+Rating: 4.5/5 stars
+Review:
+Isbell is one of the best ML professors at Tech. The course covers supervised learning, unsupervised learning, reinforcement learning, and neural networks comprehensively. Lectures are clear and he actually cares about student understanding. The midterm and final are fair but challenging — expect to struggle if you haven't internalized the math.
+What makes this course work:
+- Homework is practical (implement algorithms from scratch, not just use scikit-learn)
+```
+
+### Sample 2: 02_003
+
+Source: `documents/02_ratemyprofs_CS7646_Bhatia.txt`. Function: `chunk_text()` in `chunk.py`.
+
+```text
+Difficulty: Medium (conceptually, not mathematically rigorous)
+Grade: B+ (curved oddly — varies wildly by project)
+The hidden challenge: Half your grade is a project where success depends on luck (market conditions) and code quality, not necessarily understanding
+Recommendation: Only take if you're genuinely interested in finance ML. If you want solid ML education, take 7641 instead. If you want to build a portfolio project, this is the course for it.
+---
+Source: Rate My Professors
+Date Retrieved: 2026-05-20
+Class: CS 7646
+Semester: Spring 2026
+```
+
+### Sample 3: 06_008
+
+Source: `documents/06_blog_MastersProgram_CoursePlanning.txt`. Function: `chunk_text()` in `chunk.py`.
+
+```text
+The grad program is NOT like undergrad where you can recover with a last-minute grind. Concepts build incrementally. If you fall behind in week 2 of 7641, you'll be lost by midterm. Start assignments early. Attend lectures. Don't skip.
+---
+Source: Personal blog
+Date: April 2026
+```
+
+### Sample 4: 09_004
+
+Source: `documents/09_piazza_CS7641_StudyGuidance.txt`. Function: `chunk_text()` in `chunk.py`.
+
+```text
+You don't need to prove theorems. Example: knowing that gradient descent moves opposite the gradient and why that works. NOT: deriving the proof that gradient descent converges.
+**Common mistakes students make:**
+1. They memorize the algorithm but can't apply it to a new problem
+2. They avoid the math entirely and just focus on code
+3. They don't think about when/why an algorithm fails
+**My advice:**
+If you can explain an algorithm to a smart friend who's not in this class, you understand it enough for the exam. If you can only recite it, you're not ready.
+```
+
+### Sample 5: 09_005
+
+Source: `documents/09_piazza_CS7641_StudyGuidance.txt`. Function: `chunk_text()` in `chunk.py`.
+
+```text
+If you can explain an algorithm to a smart friend who's not in this class, you understand it enough for the exam. If you can only recite it, you're not ready.
+The homework is designed to teach understanding, not test memorization. Use it that way.
+---
+Source: Piazza (CS 7641 Course Forum)
+Date: April 2026
+```
+
+**Inspection:** Sample 1 supports questions about Isbell's teaching and exams;
+sample 2 supports the trading course's project risks and intended audience;
+sample 3 supports early-work and attendance advice; samples 4 and 5 support
+conceptual exam preparation. Sample 3 refers to "7641" without expanding the
+course name, and sample 5 relies on its source metadata to identify the course.
+The chunker therefore improves boundaries but does not make every chunk fully
+self-contained. Use this limitation when writing your chunk criterion.
+
 ## Embedding Model
 
 **Model used:** `all-MiniLM-L6-v2` from `sentence-transformers`.
@@ -182,3 +325,74 @@ Recommended demo flow:
 2. Ask: `How do I recover if I bomb the first exam in CS 6505?` Show that the answer cites the instructor-response chunk and recovery advice.
 3. Ask: `Which professors should I seek out for CS 7641 and CS 6340?` Explain the failure: retrieval returns broad course-comparison chunks instead of the Isbell/Bhatia professor-review chunks.
 4. Briefly scroll through this README's evaluation report and failure-case analysis.
+
+## Repeated Evaluation: Before and After
+
+`run_eval.py` implements the next evaluation unit for this project's layout:
+
+```bash
+/opt/anaconda3/bin/python run_eval.py --label before
+# Diagnose the recorded misses, make one change, then:
+/opt/anaconda3/bin/python run_eval.py --label after
+```
+
+Each execution asks all five questions three separate times through `query.ask()`.
+There is no response cache; the cached embedding model only avoids reloading model
+weights. Temperature remains 0, so identical answers alone do not imply caching.
+Generation sends questions and retrieved excerpts to Groq and incurs the account's
+applicable usage. Complete the student-authored criteria before recording a baseline.
+
+Evidence is saved after each attempt to timestamped JSON and Markdown files in
+`results/`. Each file captures full answers, sources, retrieved chunks, best distance,
+gate decisions, elapsed time, model, threshold, criteria snapshot, and file hashes.
+Errors remain visible and are not counted as successful answers. A successful-call
+counter counts returned generation calls; it does not count failed HTTP attempts.
+Five `OUT_OF_SCOPE` questions in `questions.py` run once through retrieval and the
+gate with no generation calls, including when a question incorrectly passes the gate.
+
+### Run Log Status
+
+No new live evaluation has been recorded yet. The table below is a tracking table,
+not measured evidence. The runner's local verification used mock responses in a
+temporary directory and confirmed 15 independent calls and five local gate checks;
+those mock outputs are not project evaluation results.
+
+| Criterion | Target | Before: runs 1 / 2 / 3 | After: runs 1 / 2 / 3 | Verdict |
+|---|---|---|---|---|
+| 1. Retrieved chunks contain the answer | At least 4/5 | Pending | Pending | Pending |
+| 2. Every answer names a source document | Every answer | Pending definition of source panel handling | Pending | Pending |
+| 3. Gate stops out-of-corpus questions | At least 4/5 | Pending refusal wording decision | Pending | Pending |
+| 4. Student chunk criterion | Student target required | Undefined | Undefined | Undefined |
+| 5. Student chosen criterion | Student target required | Undefined | Undefined | Undefined |
+
+### Judging the Captured Evidence
+
+For criterion 1, read the retrieved chunks for every question and check whether
+those chunks contain the information required for the whole answer. An `expects`
+phrase match is a diagnostic, not a correctness score. For criterion 2, use the
+agreed definition of source attribution and inspect the actual answers and source
+lists. For criterion 3, count gate refusals with the required exact text; the same
+single deterministic gate count belongs in all three run columns. Evaluate criteria
+4 and 5 using the student's recorded targets and the saved chunks, timings, or
+other relevant output. A target must hold in all three runs to receive MET.
+
+Under the completed table, paste actual evidence for each criterion from the
+saved report and name its producer: `query.py:ask()` for answers and source lists;
+`embed_retrieve.py:retrieve()` and `query.py:has_relevant_context()` for gate
+measurements; `run_eval.py:run_evaluation()` for timings and stored chunk lengths.
+The runner writes full evidence blocks, but does not invent human judgments.
+
+### Diagnosis and One Measured Change
+
+For each MISSED criterion, record the failed question, actual output, responsible
+stage, and mechanism. If the needed fact is absent from retrieved chunks, inspect
+loading, chunking, embedding, and retrieval. If the fact is present but the answer
+misstates it, inspect generation. Group related misses into a shared mechanism.
+Preserve original criteria; place justified measurement revisions underneath them
+with a reason. Do not lower a target to turn a miss into a pass.
+
+The earlier Evaluation Report identifies professor-review retrieval as a possible
+failure, but it is not a substitute for the new baseline. No new retrieval change
+has been made for this unit yet. Choose one change from the new diagnosis, keep
+the questions and criteria fixed, run `--label after`, and insert both measured
+run logs here. State whether it helped using the recorded before/after counts.

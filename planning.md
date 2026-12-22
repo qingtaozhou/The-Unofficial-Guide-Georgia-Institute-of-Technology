@@ -178,7 +178,50 @@ Response (with soure citations)
 
 **Milestone 3 — Ingestion and chunking:**
 
+**Implementation:** `ingest.py` loads the 12 local `.txt` documents, saves their raw text to `raw_documents.jsonl`, and cleans HTML, boilerplate, and whitespace while preserving meaningful line breaks. It extracts course codes, professor, source type, and date when available. `chunk.py` produces `chunks.json`, retaining source filenames, chunk IDs, character offsets, and source metadata for later inspection and citation.
+
+**Chunking decision:** The implemented target is 600 characters with at least 100 characters of overlap. The original AI tool plan above used 300/50; the larger setting was adopted after the CS 6505 recovery query exposed advice split across small chunks. The chunker prefers readable boundaries and preserves tier rankings and numbered lists. Protected blocks can exceed the target, so 600 characters is not a strict maximum.
+
+**Verification:** Running `/opt/anaconda3/bin/python verify_chunks.py` on December 22, 2026 loaded all 12 documents and produced 65 chunks. All printed checks passed: expected chunk-count range, required metadata, preservation of the industry tier-ranking section, at least 100 characters of overlap between consecutive chunks, and complete character coverage without gaps. These checks verify chunk structure; they do not establish retrieval or answer accuracy.
+
+**Reproduction:**
+
+```bash
+/opt/anaconda3/bin/python ingest.py
+/opt/anaconda3/bin/python chunk.py --output chunks.json
+/opt/anaconda3/bin/python verify_chunks.py
+```
 
 **Milestone 4 — Embedding and retrieval:**
 
+**AI input and output:** The implementation prompt is saved in `PROMPT_FOR_AI_MILESTONE4.md`. It supplied the retrieval approach and architecture diagram and requested MiniLM embeddings, persistent ChromaDB storage, and an inspectable retrieval function. The resulting implementation is `embed_retrieve.py`; its review is recorded in `MILESTONE4_RETRIEVAL_REVIEW.md`.
+
+**Current implementation:** `SentenceTransformer("all-MiniLM-L6-v2")` encodes chunk text into normalized 384-dimensional vectors. ChromaDB persists text, vectors, and metadata in `chroma_db/`, using the `gt_course_guide_chunks` collection and cosine distance. Course-code lists are converted to comma-separated strings because Chroma metadata values must be scalar. The model is cached in memory and tries local model files before downloading.
+
+**Retrieval decision:** The original plan and historical review above describe top-5 retrieval. The current `DEFAULT_TOP_K` in `embed_retrieve.py` is **4**, and `query.py` uses that default. Queries with explicit course codes retrieve up to four times the requested number of candidates, prioritize chunks with a matching course code, and then return the requested top-k. Returned results include text, metadata, and distance; lower cosine distance indicates greater similarity. The CLI supports `--top-k` for explicit comparisons.
+
+**Review evidence and limitation:** The historical Milestone 4 review records relevant course-comparison results and improved CS 6505 recovery coverage after changing chunk size and adding course-code reranking. Those tests used top-5 and are not fresh measurements of the current top-4 configuration. Professor-specific retrieval remains a documented failure case in the README. A new fixed-question evaluation is needed before claiming an accuracy improvement for the current configuration.
+
+**Reproduction:** Rebuild after changing documents or chunks, then inspect the returned text and metadata:
+
+```bash
+/opt/anaconda3/bin/python embed_retrieve.py --build
+/opt/anaconda3/bin/python embed_retrieve.py --test
+/opt/anaconda3/bin/python embed_retrieve.py --query "How do I recover after the first CS 6505 exam?"
+```
+
 **Milestone 5 — Generation and interface:**
+
+**AI input and output:** `PROMPT_FOR_AI_MILESTONE5.md` supplied the architecture, grounding requirements, answer-plus-sources format, and Gradio scaffold. `query.py` connects retrieval to generation, while `app.py` presents the question, answer, source list, and retrieved chunk previews. The original review is in `MILESTONE5_GENERATION_REVIEW.md`; its model and credential observations describe that earlier test session.
+
+**Current generation behavior:** The current model is Groq's `openai/gpt-oss-120b`, replacing the earlier `llama-3.3-70b-versatile` named in the architecture above. `ask()` retrieves chunks and checks the minimum cosine distance against a **0.55** threshold. Empty results or a best distance above the threshold return exactly `I don't have enough information on that.` without calling Groq. Passing the gate does not guarantee that the chunks contain the whole answer.
+
+The generation prompt labels chunks `[S1]`, `[S2]`, and so on, requires answers to use only retrieved evidence, asks for citations on factual claims, and requires visible source disagreements to be acknowledged. Calls use temperature 0 and a 700-token output limit. `format_sources()` constructs the separate source list from metadata independently of model output; this makes retrieved sources visible but does not automatically verify the model's claims or citations. `GROQ_API_KEY` is loaded from the local environment or `.env` when generation is needed.
+
+**Interface and verification:** Gradio submits questions through `handle_query()` and displays the answer, source filenames and chunk IDs, distances, and actual retrieved text. On December 22, 2026 the app was started at `http://localhost:9000` and its page returned HTTP 200. This confirms the interface is served; it does not verify live answer generation. Earlier reviews and README results are historical evidence, and no new end-to-end generation evaluation was run while completing these sections.
+
+```bash
+GRADIO_SERVER_PORT=9000 /opt/anaconda3/bin/python app.py
+```
+
+**Evaluation procedure:** Complete the student-authored fields and refusal-wording decision in `criteria.md`, then run `run_eval.py --label before`. The runner makes three independent passes over the five questions in `questions.py` (up to 15 generation calls), checks five out-of-scope questions locally without generation, and records answers, sources, chunks, distances, timings, errors, configuration, and file fingerprints in timestamped `results/` JSON and Markdown files. Expected-phrase matches are diagnostics; human review determines whether answers are supported and criteria are met. After one diagnosed change, repeat with `--label after` while keeping questions and criteria fixed. Pending judgments remain pending until the evidence is reviewed.

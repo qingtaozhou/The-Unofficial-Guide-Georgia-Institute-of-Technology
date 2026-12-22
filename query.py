@@ -13,7 +13,7 @@ from groq import Groq
 from embed_retrieve import DEFAULT_TOP_K, retrieve
 
 
-MODEL_NAME = "llama-3.3-70b-versatile"
+MODEL_NAME = "openai/gpt-oss-120b"
 INSUFFICIENT_ANSWER = "I don't have enough information on that."
 RELEVANCE_DISTANCE_THRESHOLD = 0.55
 
