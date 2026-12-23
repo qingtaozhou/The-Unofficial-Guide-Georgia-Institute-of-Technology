@@ -204,6 +204,52 @@ The generation step also has a retrieval-distance guard. If the top retrieved ch
 
 **How source attribution is surfaced in the response:** Retrieved chunks are formatted as `[S1]`, `[S2]`, etc. inside the prompt, and the model is instructed to cite those labels. More importantly, the UI and CLI build a separate source list programmatically from Chroma metadata. That source list includes source filename, chunk id, and distance score, so attribution is visible even if the model forgets to name a source in the prose.
 
+## Proposed Architecture with MCP
+
+This diagram shows a proposed Model Context Protocol (MCP) integration. The
+current app calls retrieval directly; an MCP client and server have not yet been
+implemented. In this design, the backend always retrieves evidence before
+generation, preserving the existing relevance gate.
+
+```mermaid
+flowchart TD
+    User[User] --> UI[Gradio interface: app.py]
+    UI --> Backend[Backend orchestration: query.py]
+    Backend --> Client[MCP client]
+    Client -->|Call search_courses with question and top_k| Server[MCP server]
+    Server --> Tool[Course search tool: wraps retrieve]
+    Tool --> Embed[MiniLM: embed question]
+    Embed --> Store[(ChromaDB)]
+    Store --> Rank[Course-code reranking]
+    Rank -->|Chunks, metadata, distances| Server
+    Server -->|Tool result| Client
+    Client --> Gate{Best distance at most 0.55?}
+    Gate -->|No| Refusal[Return insufficient-information response]
+    Gate -->|Yes| Prompt[Build grounded prompt with source labels]
+    Prompt --> LLM[Groq LLM]
+    LLM --> Answer[Answer and programmatic source list]
+    Answer --> UI
+    Refusal --> UI
+
+    Docs[Local documents] --> Ingest[Ingest and clean: ingest.py]
+    Ingest --> Chunk[Chunk text: chunk.py]
+    Chunk --> Index[MiniLM embedding and indexing]
+    Index --> Store
+```
+
+The MCP server would expose a `search_courses(question, top_k)` tool backed by
+`embed_retrieve.py`. Its result would contain the same chunk text, source
+metadata, and distances that `retrieve()` currently returns. The backend would
+use an MCP client to request that evidence, apply the distance gate, and pass
+accepted context to the generation model. Source labels and the visible source
+list would remain tied to the returned metadata.
+
+MCP provides a common interface for accessing the search tool. MiniLM, ChromaDB,
+chunking, and grounded generation retain their existing roles. The document
+indexing path runs when building or updating the corpus; the question path runs
+for each user request. This design keeps search mandatory, so it does not require
+the LLM to decide whether to retrieve evidence.
+
 ## Evaluation Report
 
 | # | Question | Expected answer | System response (summarized) | Retrieval quality | Response accuracy |
